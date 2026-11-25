@@ -1,5 +1,5 @@
 {
-  "jobTitle": "Desenvolvedor Full Stack Júnior",
+  "jobTitle": "Engenheiro de Software",
   "location": "Rio Grande do Sul, RS - Brasil",
   "tagline": "Desenvolvendo soluções escaláveis e de alta performance que geram valor real para o negócio",
   "seeMore": "Saiba mais",
@@ -13,17 +13,17 @@
   
   "aboutTitle": "Olá",
   "aboutSubtitle": "Bem-vindo(a) ao meu portfólio!",
-  "aboutIntro": "Sou Desenvolvedor Full Stack Júnior na FINNET, atuando no desenvolvimento de soluções escaláveis e de alta performance com Java (Spring Boot) no ecossistema financeiro. Tenho uma base técnica sólida e versátil no back-end, transitando com facilidade entre .NET (C#), Spring Boot e NestJS (Node.js), além de experiência na construção de interfaces modernas e responsivas utilizando React e TypeScript.",
+  "aboutIntro": "Sou Analista de Desenvolvimento de Sistemas Pleno na Finnet, atuando no time Enterprise com sistemas financeiros críticos de billing e transações de arquivos. Trabalho principalmente com Java e Spring Boot, mas transito entre .NET, NestJS e React/TypeScript. Tenho experiência com APIs REST, integrações assíncronas com SQS, idempotência, contratos de payload e observabilidade.",
   
   "experienceTitle": "Tenho experiência com:",
-  "frontendSkills": "Front-end: TypeScript, ReactJS, Next.js, Tailwind",
-  "backendSkills": "Back-end: .NET, Spring Boot, NestJS",
-  "databaseSkills": "Bancos de dados: PostgreSQL, MySQL e MongoDB",
-  "devopsSkills": "DevOps e Cloud: AWS, Azure DevOps e Docker",
-  "versioningSkills": "Versionamento: Git e GitHub",
-  "additionalSkills": "No dia a dia, prezo pela qualidade do código aplicando boas práticas de engenharia de software, princípios SOLID, Clean Architecture e consumo/desenvolvimento de APIs RESTful. Também integro práticas de DevOps com Docker e possuo conhecimentos em nuvem, sendo certificado como AWS Cloud Practitioner, com vivência prática em metodologias ágeis (Scrum/Kanban).",
+  "frontendSkills": "Front-end: TypeScript, React, Next.js e Tailwind CSS",
+  "backendSkills": "Back-end: Java, Spring Boot, NestJS e .NET",
+  "databaseSkills": "Bancos de dados: PostgreSQL, MySQL, DynamoDB e Redis",
+  "devopsSkills": "Cloud, DevOps e Observabilidade: AWS, SQS, Azure DevOps, Docker, Kubernetes, Grafana, Loki, Prometheus e CloudWatch",
+  "versioningSkills": "Versionamento e entrega: Git, GitHub, GitFlow e Azure Repos",
+  "additionalSkills": "No dia a dia, prezo pela qualidade do código aplicando boas práticas de engenharia de software, princípios SOLID, Clean Architecture, testes e code review. Também integro práticas de DevOps com Docker e possuo certificação AWS Cloud Practitioner, com vivência prática em metodologias ágeis (Scrum/Kanban) e entregas com GitFlow e Azure DevOps.",
   
-  "professionalProfile": "Escolhi o desenvolvimento de software pelo impacto de transformar problemas complexos em produtos eficientes. Além da parte técnica, valorizo comunicação clara, trabalho em equipe e postura proativa para aprendizado contínuo, sempre com foco em gerar valor real para o negócio. Nas minhas horas vagas, gosto de explorar novas tecnologias e participar de comunidades de desenvolvimento, sempre buscando evoluir tecnicamente e construir soluções que façam a diferença.",
+  "professionalProfile": "Escolhi o desenvolvimento de software pelo impacto de transformar problemas complexos em produtos eficientes. Além da parte técnica, valorizo comunicação clara, trabalho em equipe e postura proativa para aprendizado contínuo. Atualmente, estou focado em evoluir em arquitetura, design systems e desenvolvimento assistido por IA, sempre com revisão humana e foco em qualidade.",
   "technologies": "Tecnologias e Ferramentas",
   "basic": "Básico",
   "intermediate": "Intermediário",
@@ -35,13 +35,24 @@
   "educationSectionTitle": "Formação Acadêmica",
   "educationSectionDescription": "Minha base educacional e certificações",
 
+  "exp_finnetCompany": "Finnet",
+  "exp_finnetCompanyDescription": "Fintech de gestão financeira e integração entre ERPs e instituições bancárias. Grande Porte",
+  "exp_finnetPeriodTotal": "Dez 2026 - Atual",
+  "exp_finnetLocation": "Remoto, Brasil",
+
+  "exp_finnetRole": "Analista de Desenvolvimento de Sistemas Pleno",
+  "exp_finnetPeriod": "Dez 2026 - Atual",
+  "exp_finnetType": "Tempo integral",
+  "exp_finnetResponsibilities": [],
+  "exp_finnetTechnologies": [],
+
   "exp_depsCompany": "DEPS Models",
   "exp_depsCompanyDescription": "Desenvolvimento de Software. Microempresa",
-  "exp_depsPeriodTotal": "Fev 2024 - Nov 2025",
+  "exp_depsPeriodTotal": "Fev 2024 - Out 2025",
   "exp_depsLocation": "Remoto, Brasil",
 
   "exp_depsRoleFullStack": "Desenvolvedor Full Stack",
-  "exp_depsPeriodFullStack": "Mar 2025 - Nov 2025",
+  "exp_depsPeriodFullStack": "Mar 2025 - Out 2025",
   "exp_depsTypeFullStack": "Freelancer",
   "exp_depsResponsibilitiesFullStack": [
     "Desenvolvimento de aplicações web completas utilizando Node.js e TypeScript, garantia de performance e qualidade de código com boas práticas de engenharia de software.",
@@ -55,17 +66,17 @@
   "exp_depsPeriodFrontEnd": "Fev 2024 - Mar 2025",
   "exp_depsTypeFrontEnd": "Freelancer",
   "exp_depsResponsibilitiesFrontEnd": [
-    "Desenvolvimento de código com foco na interface e experiência do usuário (UI/UX).",
+    "Desenvolvimento de código com foco na interface e experiência do usuário.",
     "Implementação de interface gráfica da aplicação, utilizando HTML5, CSS, Tailwind, React e Next.js, garantia de design responsivo e performance.",
     "Aplicação de metodologias ágeis (Scrum e Kanban) para otimização de fluxo de trabalho e cronograma de entregas."
   ],
-  "exp_depsTechnologiesFrontEnd": ["React", "Next.js", "HTML5", "CSS", "Tailwind CSS", "UI/UX", "Git", "Scrum", "Kanban"],
-  
-  "exp_compassRole": "Scholarship Open Finance",
+  "exp_depsTechnologiesFrontEnd": ["React", "Next.js", "HTML5", "CSS", "Tailwind CSS", "Git", "Scrum", "Kanban"],
+
+  "exp_compassRole": "Scholarship | Open Finance Potencializado pela AWS",
   "exp_compassCompany": "Compass UOL",
   "exp_compassCompanyDescription": "TI, Cloud Computing e Transformação Digital. Grande Porte/Multinacional",
-  "exp_compassPeriodTotal": "Ago 2024 - Nov 2024",
-  "exp_compassPeriod": "Ago 2024 - Nov 2024",
+  "exp_compassPeriodTotal": "Fev 2025 - Jul 2025",
+  "exp_compassPeriod": "Fev 2025 - Jul 2025",
   "exp_compassLocation": "Remoto, Brasil",
   "exp_compassType": "Estágio",
   "exp_compassResponsibilities": [
@@ -77,24 +88,25 @@
   ],
   "exp_compassTechnologies": ["JavaScript", "Node.js", "Amazon Web Services", "Scrum", "Git", "Open Finance"],
 
-  "exp_domvsCompany": "Domvs IT",
+  "exp_domvsCompany": "DOMVS iT",
   "exp_domvsCompanyDescription": "TI, Soluções em Nuvem e Consultoria. Grande Porte/Consultoria Multinacional",
-  "exp_domvsPeriodTotal": "Dez 2025 - Atual",
+  "exp_domvsPeriodTotal": "Dez 2025 - Nov 2026",
   "exp_domvsLocation": "Remoto, Brasil",
 
-  "exp_domvsRoleJunior": "Desenvolvedor Full Stack Júnior",
-  "exp_domvsPeriodJunior": "Abr 2026 - Atual",
-  "exp_domvsTypeJunior": "Júnior",
+  "exp_domvsRoleJunior": "Engenheiro de Software Júnior",
+  "exp_domvsPeriodJunior": "Abr 2026 - Nov 2026",
+  "exp_domvsTypeJunior": "PJ",
   "exp_domvsResponsibilitiesJunior": [
-    "Atuação como Desenvolvedor Full Stack Júnior alocado na Finnet, participando da evolução de soluções críticas e de alto impacto utilizadas em diferentes áreas da empresa.",
+    "Atuação como Engenheiro de Software Júnior alocado na Finnet, no time Enterprise, participando da evolução de soluções críticas de billing e transações de arquivos.",
     "Atuação no desenvolvimento e manutenção de soluções financeiras escaláveis, com foco em estabilidade, rastreabilidade e qualidade de entrega.",
-    "Participação em análises técnicas, refatorações e evolução de fluxos críticos do sistema.",
-    "Implementação e ajuste de integrações com serviços em nuvem, filas SQS e processos assíncronos.",
+    "Desenvolvimento e evolução de serviços com Java/Spring Boot, NestJS e .NET, além de interfaces com React e TypeScript.",
+    "Implementação e ajuste de integrações com serviços em nuvem, filas SQS, Redis e processos assíncronos com retry e DLQ.",
     "Apoio à revisão de regras de negócio, contratos de payload, idempotência e observabilidade dos fluxos.",
-    "Colaboração com o time na identificação de melhorias, redução de duplicidades e refinamento de arquitetura.",
-    "Uso de inteligência artificial como apoio ao desenvolvimento, análise e automação de tarefas, fortalecendo a produtividade, melhorando a qualidade das entregas e acelerando a resolução de demandas."
+    "Participação em análises técnicas, refatorações e evolução de fluxos críticos, com foco em redução de duplicidades e clareza de arquitetura.",
+    "Monitoramento de jobs, filas e integrações com Grafana, Loki, Prometheus e CloudWatch, com entregas seguindo GitFlow, code review e Azure DevOps.",
+    "Uso de IA como apoio ao desenvolvimento e à análise, com skills e rules para padronizar contexto e limites, sempre com revisão humana, testes e validação das regras de negócio."
   ],
-  "exp_domvsTechnologiesJunior": ["Amazon Web Services", "AWS SQS", "Java", "Spring Boot", "Arquitetura Hexagonal", "SOLID", "Virtual Box", "Power Shell"],
+  "exp_domvsTechnologiesJunior": ["Java", "Spring Boot", "NestJS", ".NET", "React", "TypeScript", "AWS", "SQS", "Redis", "Grafana", "Loki", "Prometheus", "CloudWatch", "Azure DevOps"],
 
   "exp_domvsRoleIntern": "Estagiário em Desenvolvimento Full Stack",
   "exp_domvsPeriodIntern": "Dez 2025 - Mar 2026",
@@ -114,17 +126,24 @@
 
   "eduItTitle": "Ensino Médio Técnico Integrado em Informática",
   "eduItDesc": "Ensino médio integrado ao técnico em Informática. Durante o curso, desenvolvi uma base sólida em programação e participei de projetos práticos que consolidaram meu interesse pela área de tecnologia.",
-  "eduItPeriod": "Jan 2021 - Dez 2023",
+  "eduItPeriod": "2020 - 2023",
   "eduItInstitution": "IFSul - Campus Charqueadas",
   "eduItLocation": "Charqueadas, RS",
-  "eduItSubjects": "Lógica de Programação, POO, Redes de Computadores, Banco de Dados, POO, Java, C, PHP, HTML/CSS, SQL",
+  "eduItSubjects": "Lógica de Programação, POO, Redes de Computadores, Banco de Dados, Java, C, PHP, HTML/CSS, SQL",
 
   "eduTsiTitle": "Tecnologia em Sistemas para Internet",
   "eduTsiDesc": "Curso superior focado no desenvolvimento de soluções web, abrangendo desde engenharia de software e estruturas de dados até a implementação de sistemas complexos e modernos.",
-  "eduTsiPeriod": "Jan 2024 - Atual",
+  "eduTsiPeriod": "Fev 2024 - Atual",
   "eduTsiInstitution": "IFSul - Campus Charqueadas",
   "eduTsiLocation": "Charqueadas, RS",
   "eduTsiSubjects": "Engenharia de Software, Estruturas de Dados, Back-end, Front-end, POO, Banco de Dados, Segurança da Informação, JavaScript, Java, C, PHP, SQL",
+
+  "eduTimesTitle": "Inglês para adultos",
+  "eduTimesDesc": "Curso de inglês com foco em conversação, turmas reduzidas e aulas semanais, voltado ao desenvolvimento da fluência no dia a dia profissional.",
+  "eduTimesPeriod": "Set 2025 - Mar 2027",
+  "eduTimesInstitution": "Times Idiomas",
+  "eduTimesLocation": "Remoto, Brasil",
+  "eduTimesSubjects": "Conversação, Gramática, Vocabulário, Compreensão auditiva",
 
   "eduMainSubjects": "DISCIPLINAS E TECNOLOGIAS",
   "eduFooterSuperiorInProgress": "Superior em andamento",

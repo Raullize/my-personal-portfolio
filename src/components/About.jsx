@@ -5,36 +5,46 @@ import DecryptedText from '@/components/ui/DecryptedText';
 import FadeIn from '@/components/ui/FadeIn';
 import GradientText from '@/components/ui/GradientText';
 
+/* Seção "Tecnologias e Ferramentas" em estudo para atualização/modernização. */
+/*
 const technologies = [
-  { name: 'HTML', level: 'advanced' },
-  { name: 'CSS', level: 'intermediate' },
-  { name: 'JavaScript', level: 'intermediate' },
+  { name: 'Java', level: 'advanced' },
+  { name: 'Spring Boot', level: 'advanced' },
   { name: 'TypeScript', level: 'intermediate' },
-  { name: 'Java', level: 'basic' },
-  { name: 'C', level: 'basic' },
-  { name: 'Python', level: 'learning' },
-  { name: 'C#', level: 'basic' },
-  { name: '.NET', level: 'basic' },
-  { name: 'PHP', level: 'basic' },
+  { name: 'JavaScript', level: 'intermediate' },
   { name: 'React', level: 'intermediate' },
-  { name: 'Next.js', level: 'basic' },
-  { name: 'NestJS', level: 'basic' },
-  { name: 'Spring Boot', level: 'basic' },
-  { name: 'Tailwind', level: 'intermediate' },
-  { name: 'MySQL', level: 'basic' },
-  { name: 'PostgreSQL', level: 'basic' },
-  { name: 'MongoDB', level: 'learning' },
+  { name: 'Next.js', level: 'intermediate' },
+  { name: 'NestJS', level: 'intermediate' },
+  { name: '.NET', level: 'intermediate' },
+  { name: 'Tailwind CSS', level: 'intermediate' },
+  { name: 'SQL', level: 'intermediate' },
+  { name: 'PostgreSQL', level: 'intermediate' },
+  { name: 'Redis', level: 'intermediate' },
+  { name: 'AWS', level: 'intermediate' },
+  { name: 'SQS', level: 'intermediate' },
+  { name: 'Docker', level: 'intermediate' },
+  { name: 'Azure DevOps', level: 'intermediate' },
   { name: 'Git', level: 'intermediate' },
   { name: 'GitHub', level: 'intermediate' },
-  { name: 'Docker', level: 'basic' },
-  { name: 'Localstack', level: 'learning' },
-  { name: 'Linux', level: 'basic' },
-  { name: 'AWS', level: 'basic' },
+  { name: 'Linux', level: 'intermediate' },
+  { name: 'Grafana', level: 'intermediate' },
+  { name: 'Loki', level: 'intermediate' },
+  { name: 'Prometheus', level: 'intermediate' },
+  { name: 'CloudWatch', level: 'intermediate' },
+  { name: 'OpenCode / IA', level: 'intermediate' },
+  { name: 'Python', level: 'basic' },
+  { name: 'MySQL', level: 'basic' },
+  { name: 'DynamoDB', level: 'basic' },
+  { name: 'Kubernetes', level: 'basic' },
+  { name: 'MongoDB', level: 'learning' },
+  { name: 'LocalStack', level: 'learning' },
 ];
+*/
 
 const About = () => {
-  const { t, language } = useTranslation();
+  const { t } = useTranslation();
 
+  /* Seção "Tecnologias e Ferramentas" em estudo para atualização/modernização.
   const getLevelColorClass = (level) => {
     switch (level) {
       case 'basic':
@@ -56,6 +66,7 @@ const About = () => {
     basic: technologies.filter(tech => tech.level === 'basic'),
     learning: technologies.filter(tech => tech.level === 'learning')
   };
+  */
 
   return (
     <section id={t('about').toLowerCase()} className="section-padding bg-gradient-to-b from-gray-900 to-black">
@@ -120,6 +131,8 @@ const About = () => {
             </FadeIn>
           </div>
           
+          {/* Seção "Tecnologias e Ferramentas" em estudo para atualização/modernização. */}
+          {/*
           <FadeIn direction="up" delay={0.6}>
             <div className="mt-12 pt-8 border-t border-gray-800">
               <h3 className="text-xl md:text-2xl font-bold mb-6 text-center text-white">{t('technologies')}</h3>
@@ -193,6 +206,7 @@ const About = () => {
               </div>
             </div>
           </FadeIn>
+          */}
         </div>
       </div>
     </section>

@@ -94,36 +94,40 @@ const ExperienceCard = ({ item, index }) => {
                     </div>
 
                     {/* Responsibilities */}
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                        {t('responsibilitiesTitle')}
-                      </h4>
-                      <ul className="space-y-2">
-                        {role.responsibilities.map((resp, idx) => (
-                          <li key={idx} className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed">
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
-                            <span>{resp}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    {role.responsibilities.length > 0 && (
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                          {t('responsibilitiesTitle')}
+                        </h4>
+                        <ul className="space-y-2">
+                          {role.responsibilities.map((resp, idx) => (
+                            <li key={idx} className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed">
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
+                              <span>{resp}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
 
                     {/* Technologies */}
-                    <div className="mt-6">
-                      <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                        {t('technologiesTitle')}
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {role.technologies.map((tech, idx) => (
-                          <span 
-                            key={idx}
-                            className="px-3 py-1 rounded-md bg-gray-800 text-gray-300 text-xs font-medium border border-gray-700 hover:border-blue-500/30 hover:bg-blue-500/5 transition-colors"
-                          >
-                            {tech}
-                          </span>
-                        ))}
+                    {role.technologies.length > 0 && (
+                      <div className="mt-6">
+                        <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+                          {t('technologiesTitle')}
+                        </h4>
+                        <div className="flex flex-wrap gap-2">
+                          {role.technologies.map((tech, idx) => (
+                            <span
+                              key={idx}
+                              className="px-3 py-1 rounded-md bg-gray-800 text-gray-300 text-xs font-medium border border-gray-700 hover:border-blue-500/30 hover:bg-blue-500/5 transition-colors"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 ))}
               </div>

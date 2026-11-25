@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslation } from '@/i18n/useTranslation';
+import Image from 'next/image';
 import DecryptedText from '@/components/ui/DecryptedText';
 import FadeIn from '@/components/ui/FadeIn';
 import GradientText from '@/components/ui/GradientText';
@@ -18,7 +19,8 @@ const Education = () => {
       status: 'inprogress',
       statusLabel: t('eduStatusInProgress'),
       year: t('eduTsiPeriod'),
-      subjects: t('eduTsiSubjects').split(', ')
+      subjects: t('eduTsiSubjects').split(', '),
+      icon: 'ifsul'
     },
     {
       title: t('eduItTitle'),
@@ -28,7 +30,19 @@ const Education = () => {
       status: 'completed',
       statusLabel: t('eduStatusCompleted'),
       year: t('eduItPeriod'),
-      subjects: t('eduItSubjects').split(', ')
+      subjects: t('eduItSubjects').split(', '),
+      icon: 'ifsul'
+    },
+    {
+      title: t('eduTimesTitle'),
+      institution: t('eduTimesInstitution'),
+      location: t('eduTimesLocation'),
+      description: t('eduTimesDesc'),
+      status: 'inprogress',
+      statusLabel: t('eduStatusInProgress'),
+      year: t('eduTimesPeriod'),
+      subjects: t('eduTimesSubjects').split(', '),
+      icon: 'times'
     }
   ];
 
@@ -74,7 +88,7 @@ const Education = () => {
           </div>
         </FadeIn>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-16">
           {educationItems.map((item, index) => (
             <FadeIn 
               key={index} 
@@ -84,9 +98,16 @@ const Education = () => {
             >
               <div className="h-full bg-gray-900/40 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 hover:border-primary-500/30 transition-all hover:shadow-lg hover:shadow-primary-500/5 group relative overflow-hidden">
                 <div className="flex justify-between items-start mb-6">
-                  {/* Icon Box */}
+                  {/* Institution Icon */}
                   <div className="w-12 h-12 rounded-xl bg-gray-800/50 flex items-center justify-center border border-gray-700 group-hover:border-primary-500/30 transition-colors">
-                    <GraduationCap className="w-6 h-6 text-gray-300 group-hover:text-primary-400 transition-colors" />
+                    <Image
+                      src={item.icon === 'ifsul' ? '/icons/ifsul-symbol.svg' : '/icons/times-symbol.png'}
+                      alt={item.icon === 'ifsul' ? 'IFSul' : 'Times Idiomas'}
+                      width={48}
+                      height={48}
+                      className="h-8 w-8 object-contain"
+                      unoptimized
+                    />
                   </div>
                   
                   {/* Status Badge */}

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Raul Lize Teixeira — Software Engineer</title>
+  <style>
+    @page { size: A4; margin: 10mm 13mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.34;
+      color: #1f2937;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a { color: #1d4ed8; text-decoration: none; }
+    .header { border-bottom: 2.5px solid #1d4ed8; padding-bottom: 7px; margin-bottom: 9px; }
+    h1 { margin: 0; font-size: 21pt; line-height: 1.1; letter-spacing: 0.2px; color: #0f172a; }
+    .headline { margin: 2px 0 4px; font-size: 10.5pt; font-weight: 600; color: #1d4ed8; }
+    .contact { font-size: 8.4pt; color: #374151; line-height: 1.45; }
+    .contact .sep { color: #9ca3af; padding: 0 4px; }
+    h2 {
+      font-size: 9.6pt; text-transform: uppercase; letter-spacing: 1.1px;
+      color: #1d4ed8; margin: 9px 0 3px; padding-bottom: 2px;
+      border-bottom: 1px solid #dbeafe; page-break-after: avoid;
+    }
+    p { margin: 0 0 3px; }
+    .summary { text-align: justify; }
+    .job, .project { margin-bottom: 5px; page-break-inside: avoid; }
+    .job + .job { border-top: 1px solid #e5e7eb; padding-top: 5px; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .title { font-weight: 700; color: #0f172a; }
+    .company { font-weight: 600; color: #1f2937; }
+    .meta { font-size: 8.3pt; color: #6b7280; white-space: nowrap; }
+    .sub { font-size: 8.7pt; color: #4b5563; margin: 1px 0 2px; }
+    .role { margin-top: 4px; }
+    .role .title { font-size: 9.3pt; }
+    ul { margin: 2px 0 2px 14px; padding: 0; }
+    li { margin: 0 0 1.4px; }
+    .stack { font-size: 8.4pt; color: #4b5563; font-style: italic; margin-top: 1px; }
+    .link { font-size: 8.3pt; color: #6b7280; }
+    .skills p { margin: 0 0 1.6px; }
+    .skills strong { color: #0f172a; }
+    .inline { margin: 0 0 2px; }
+    .muted { color: #6b7280; font-size: 8.5pt; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>Raul Lize Teixeira</h1>
+    <div class="headline">Software Engineer · Java &amp; Spring Boot · AWS</div>
+    <div class="contact">
+      Charqueadas, RS
+      <span class="sep">|</span> +55 51 99502-4711
+      <span class="sep">|</span> <a href="mailto:raullizeteixeira@gmail.com">raullizeteixeira@gmail.com</a>
+      <span class="sep">|</span> <a href="https://www.linkedin.com/in/raullizeteixeira/">linkedin.com/in/raullizeteixeira</a>
+      <span class="sep">|</span> <a href="https://github.com/Raullize">github.com/Raullize</a>
+      <span class="sep">|</span> <a href="https://raul-lize-portfolio.vercel.app">raul-lize-portfolio.vercel.app</a>
+    </div>
+  </header>
+
+  <h2>Professional Summary</h2>
+  <p class="summary">Software Engineer with experience in critical financial systems, billing, and file transactions. Hands-on with Java/Spring Boot, hexagonal architecture, idempotency, payload contracts, and asynchronous integrations using SQS, Redis, and DLQ. Also works across .NET, NestJS, and React/TypeScript. AWS Certified Cloud Practitioner, with experience in GitFlow, code review, observability, and AI-assisted development with human review.</p>
+
+  <h2>Professional Experience</h2>
+
+  <div class="job">
+    <div class="row">
+      <div><span class="company">Finnet</span></div>
+      <div class="meta">Apr/2026 – Present · Remote</div>
+    </div>
+    <div class="sub">Fintech for financial management and ERP-to-bank integration · Enterprise team</div>
+
+    <div class="role">
+      <div class="row">
+        <div class="title">Mid-Level Systems Development Analyst</div>
+        <div class="meta">Dec/2026 – Present</div>
+      </div>
+      <ul>
+        <li>Working on critical billing and financial file transaction systems, focusing on stability, traceability, and delivery quality.</li>
+        <li>Developing and evolving services with Java/Spring Boot, hexagonal architecture, idempotency, and payload contracts.</li>
+        <li>Asynchronous integrations with AWS SQS, Redis, retry, and DLQ; observability with Grafana, Loki, Prometheus, and CloudWatch.</li>
+        <li>Implementing contract versioning in Biller with ULID, append-only snapshots, and validity-based queries.</li>
+        <li>Delivering with GitFlow, code review, change management (GMUD), and Azure DevOps; using AI with OpenCode, skills, and rules, always with human review.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="row">
+        <div class="title">Junior Software Engineer</div>
+        <div class="meta">Apr/2026 – Nov/2026</div>
+      </div>
+      <ul>
+        <li>Developing scalable financial solutions with Java/Spring Boot, NestJS, and .NET, as well as React and TypeScript interfaces.</li>
+        <li>Integrations with cloud services, SQS, Redis, and asynchronous processes with retry and DLQ.</li>
+        <li>Reviewing business rules, payload contracts, idempotency, and flow observability.</li>
+        <li>Monitoring jobs, queues, and integrations with Grafana, Loki, Prometheus, and CloudWatch.</li>
+        <li>Delivering with GitFlow, code review, and Azure DevOps; using AI with skills and rules under human review.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="row">
+      <div><span class="company">DOMVS iT</span></div>
+      <div class="meta">Dec/2025 – Mar/2026 · Remote</div>
+    </div>
+    <div class="sub">IT consultancy</div>
+
+    <div class="role">
+      <div class="row">
+        <div class="title">Full Stack Development Intern</div>
+        <div class="meta">Dec/2025 – Mar/2026</div>
+      </div>
+      <ul>
+        <li>Developing internal systems with .NET and React.</li>
+        <li>Building scalable interfaces with Atomic Design and reusable components.</li>
+        <li>Building .NET APIs with Clean Architecture and SOLID, ensuring low coupling.</li>
+        <li>Participating in the SDLC, UML modeling, Scrum, Pair Programming, and Azure DevOps.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="row">
+      <div><span class="company">Compass UOL</span></div>
+      <div class="meta">Feb/2025 – Jul/2025 · Remote</div>
+    </div>
+    <div class="role">
+      <div class="row">
+        <div class="title">Scholarship | Open Finance Powered by AWS</div>
+        <div class="meta">Feb/2025 – Jul/2025</div>
+      </div>
+      <ul>
+        <li>Immersed in Open Finance, financial innovation, and information security.</li>
+        <li>Studied and applied AWS, AI, and blockchain; earned the AWS Cloud Practitioner certification.</li>
+        <li>Team project using JavaScript, Node.js, and MVC architecture.</li>
+        <li>Scrum/Kanban, Git/GitHub, and Docker.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="row">
+      <div><span class="company">DEPS Models</span> <span class="muted">· Freelance</span></div>
+      <div class="meta">Feb/2024 – Oct/2025 · Remote</div>
+    </div>
+    <div class="sub">Software development for small businesses</div>
+
+    <div class="role">
+      <div class="row">
+        <div class="title">Full Stack Developer</div>
+        <div class="meta">Mar/2025 – Oct/2025</div>
+      </div>
+      <ul>
+        <li>Developed complete web applications with Node.js, TypeScript, React, and Next.js.</li>
+        <li>Built back-end logic with PostgreSQL and Prisma ORM, including data modeling and API data flows.</li>
+        <li>Negotiated with clients, gathered requirements, and aligned project scope.</li>
+        <li>Scrum/Kanban and Git/GitHub.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <div class="row">
+        <div class="title">Front-end Developer</div>
+        <div class="meta">Feb/2024 – Mar/2025</div>
+      </div>
+      <ul>
+        <li>Developed responsive, high-performance interfaces with React, Next.js, and Tailwind CSS.</li>
+        <li>Integrated with APIs, focusing on performance and responsiveness.</li>
+        <li>Scrum/Kanban and Git/GitHub.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="job">
+    <div class="row">
+      <div><span class="title">B.S. in Internet Systems</span> <span class="muted">·</span> <span class="company">IFSul – Charqueadas Campus</span></div>
+      <div class="meta">Feb/2024 – 2027 (in progress)</div>
+    </div>
+  </div>
+  <div class="job">
+    <div class="row">
+      <div><span class="title">Technical Degree in Informatics Integrated with High School</span> <span class="muted">·</span> <span class="company">IFSul – Charqueadas Campus</span></div>
+      <div class="meta">2020 – 2023</div>
+    </div>
+  </div>
+
+  <h2>Courses &amp; Certifications</h2>
+  <p class="inline"><strong>AWS Certified Cloud Practitioner</strong> — Amazon Web Services · Jul/2025 (valid until Jul/2028)</p>
+  <p class="inline"><strong>Times Idiomas</strong> — English for adults · Sep/2025 – Mar/2027 (in progress)</p>
+
+  <h2>Projects</h2>
+
+  <div class="project">
+    <div class="row">
+      <div><span class="title">AprovaAI</span> <span class="muted">· Capstone Project</span></div>
+      <div class="meta">Jan/2026 – Present</div>
+    </div>
+    <p>Gamified study platform for entrance exams and certifications, with level-based mock exams, Free/Premium subscriptions, an admin dashboard, and performance metrics.</p>
+    <div class="stack">React · NestJS · TypeScript · PostgreSQL · Prisma · Clean Architecture · DDD · Gemini</div>
+    <div class="link">github.com/Raullize/AprovaAI</div>
+  </div>
+
+  <div class="project">
+    <div class="row">
+      <div><span class="title">Proki</span> <span class="muted">· Corporate Management System</span></div>
+      <div class="meta">Aug/2025 – Dec/2025</div>
+    </div>
+    <p>Solution for managing consultants, projects, and clients, with financial automation, PDF contract generation, and Excel reports.</p>
+    <div class="stack">React · NestJS · TypeScript · PostgreSQL · Prisma · Zod · pnpm monorepo</div>
+    <div class="link">Commercial project — private codebase</div>
+  </div>
+
+  <div class="project">
+    <div class="row">
+      <div><span class="title">MIRC</span> <span class="muted">· 2nd place at the 9th CharCode</span></div>
+      <div class="meta">Oct/2025</div>
+    </div>
+    <p>Intelligent Climate Resilience Mapper using AI and geolocation to provide early warnings and climate risk guidance in Rio Grande do Sul, focused on the Jacuí River basin.</p>
+    <div class="stack">Next.js · TypeScript · Prisma · PostgreSQL · Docker · Gemini</div>
+    <div class="link">github.com/Raullize/Hackathon2025</div>
+  </div>
+
+  <div class="project">
+    <div class="row">
+      <div><span class="title">ContaComigo</span> <span class="muted">· Personal Finance Management</span></div>
+      <div class="meta">2026</div>
+    </div>
+    <p>Personal finance platform with Open Finance integration, allowing users to view accounts, transactions, goals, and reports in a single dashboard.</p>
+    <div class="stack">React · Node.js · TypeScript · PostgreSQL · Open Finance</div>
+    <div class="link">github.com/Raullize/ContaComigo</div>
+  </div>
+
+  <div class="project">
+    <div class="row">
+      <div><span class="title">CareFlow</span> <span class="muted">· 3rd place at the 10th CharCode</span></div>
+      <div class="meta">2026</div>
+    </div>
+    <p>Platform for tracking legal deadlines in oncology care, with an operational calendar, alerts, metrics, AI-assisted report structuring, and a read-only patient link.</p>
+    <div class="stack">React · NestJS · Prisma · PostgreSQL · Zod · Gemini</div>
+    <div class="link">github.com/Raullize/Hackathon2026</div>
+  </div>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><strong>Languages:</strong> Java, TypeScript, JavaScript, Python, SQL</p>
+    <p><strong>Back-end:</strong> Spring Boot, NestJS, .NET, Node.js, Flask</p>
+    <p><strong>Front-end:</strong> React, Next.js, Tailwind CSS</p>
+    <p><strong>Data:</strong> PostgreSQL, MySQL, DynamoDB, Redis, MongoDB, Prisma ORM</p>
+    <p><strong>Cloud &amp; DevOps:</strong> AWS (SQS, Lambda, S3, DynamoDB, CloudWatch), Docker, Kubernetes, Azure DevOps, GitFlow</p>
+    <p><strong>Observability:</strong> Grafana, Loki, Prometheus, CloudWatch</p>
+    <p><strong>Architecture &amp; Practices:</strong> Hexagonal Architecture, Clean Architecture, SOLID, DDD, REST, idempotency, messaging/DLQ, testing, code review</p>
+    <p><strong>AI:</strong> AI-assisted development (OpenCode, harness, skills, rules, spec-driven development), Gemini</p>
+  </div>
+
+  <h2>Languages</h2>
+  <p>Portuguese: Native · English: Advanced</p>
+</body>
+</html>

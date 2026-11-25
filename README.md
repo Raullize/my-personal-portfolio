@@ -8,53 +8,90 @@
 </p>
 
 ## Description
-This is my personal professional portfolio project, developed to showcase my skills, experience, and projects as a Full Stack Developer. It features a modern, responsive design with smooth animations and internationalization support (English/Portuguese).
 
-## Project Features
-- **Responsive Design**: Fully adapted for mobile, tablet, and desktop devices.
-- **Internationalization (i18n)**: Support for English and Portuguese languages.
-- **Animations**: Smooth transitions and effects using Framer Motion.
-- **Dynamic Sections**:
-  - About Me
-  - Professional Experience
-  - Academic Education
-  - Projects Showcase
-  - Contact Information
+Personal portfolio of **Raul Lize**, Software Engineer. The site presents professional experience, academic background, projects, and contact information in a responsive, animated interface with Portuguese and English support.
 
-## Technologies Used
-- React.js
-- Next.js
-- Tailwind CSS
+## Features
+
+- **Responsive design** for mobile, tablet, and desktop.
+- **Internationalization (i18n)** with Portuguese (`pt-BR`) and English (`en-US`).
+- **Smooth animations** with Framer Motion.
+- **Sections**: About, Professional Experience, Education, Projects, and Contact.
+- **Project galleries** with multiple images and autoplay.
+- **Downloadable CVs** in Portuguese and English.
+- **Static metadata** for SEO, with title and description.
+
+## Technologies
+
+- Next.js 15 (App Router)
+- React 19
+- Tailwind CSS 3
 - Framer Motion
 - Lucide React
+- Custom i18n implementation
 
-## Installation
-To run this project locally, first clone the repository and install the dependencies.
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+
+- pnpm (or use `npx pnpm@10`)
+
+### Installation
 
 ```bash
-$ pnpm install
+npx pnpm@10 install
 ```
 
-## Running the app
+### Running locally
 
 ```bash
-# development mode
-$ pnpm dev
-
-# build for production
-$ pnpm build
-
-# production mode
-$ pnpm start
-
-# linting
-$ pnpm lint
+npx pnpm@10 dev
 ```
 
-## Support
+The application will be available at `http://localhost:3000`.
 
-For any questions or support regarding this project, please contact me via email or LinkedIn.
+### Build and production
 
-## Authors
+```bash
+npx pnpm@10 build
+npx pnpm@10 start
+```
 
-- [Raul Lize](mailto:raullizeteixeira@gmail.com)
+### Linting
+
+```bash
+npx pnpm@10 lint
+```
+
+## CVs
+
+The CV sources are in `cv/`:
+
+- `cv/pt.html` → `public/cv-raul-pt-br.pdf`
+- `cv/en.html` → `public/cv-raul-en.pdf`
+
+See [`cv/README.md`](cv/README.md) for the command to regenerate the PDFs with Microsoft Edge.
+
+## Project Structure
+
+```text
+src/
+  app/            # App Router layout and page
+  components/     # Page sections and UI components
+  hooks/          # Language context
+  i18n/           # pt-BR and en-US translations
+public/
+  icons/          # Language and institution icons
+  projects/       # Project screenshots
+  cv-*.pdf        # Downloadable CVs
+cv/               # CV HTML sources
+```
+
+## Author
+
+- **Raul Lize**
+- Email: [raullizeteixeira@gmail.com](mailto:raullizeteixeira@gmail.com)
+- LinkedIn: [linkedin.com/in/raullizeteixeira](https://www.linkedin.com/in/raullizeteixeira/)
+- GitHub: [github.com/Raullize](https://github.com/Raullize)
+- Portfolio: [raul-lize-portfolio.vercel.app](https://raul-lize-portfolio.vercel.app)

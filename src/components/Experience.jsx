@@ -11,6 +11,21 @@ const Experience = () => {
   
   const experienceItems = [
     {
+      company: t('exp_finnetCompany'),
+      companyDescription: t('exp_finnetCompanyDescription'),
+      location: t('exp_finnetLocation'),
+      periodTotal: t('exp_finnetPeriodTotal'),
+      roles: [
+        {
+          title: t('exp_finnetRole'),
+          period: t('exp_finnetPeriod'),
+          type: t('exp_finnetType'),
+          responsibilities: Array.isArray(t('exp_finnetResponsibilities')) ? t('exp_finnetResponsibilities') : [],
+          technologies: Array.isArray(t('exp_finnetTechnologies')) ? t('exp_finnetTechnologies') : []
+        }
+      ]
+    },
+    {
       company: t('exp_domvsCompany'),
       companyDescription: t('exp_domvsCompanyDescription'),
       location: t('exp_domvsLocation'),
