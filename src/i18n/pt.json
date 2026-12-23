@@ -43,8 +43,12 @@
   "exp_finnetRole": "Analista de Desenvolvimento de Sistemas Pleno",
   "exp_finnetPeriod": "Dez 2026 - Atual",
   "exp_finnetType": "Tempo integral",
-  "exp_finnetResponsibilities": [],
-  "exp_finnetTechnologies": [],
+  "exp_finnetResponsibilities": [
+    "Cash Pooling (PHP/MySQL): novas modalidades de faturamento, cobrança por CNPJ-raiz, rastreabilidade de tráfego, padronização de planilhas XLSX e envio por e-mail.",
+    "Versionamento de contratos EDI (Python + AWS DynamoDB / React + TypeScript): snapshots transacionais e idempotentes, vigência, soft delete, histórico/auditoria e componentes reutilizáveis para cinco squads.",
+    "Módulo XLS (Python/openpyxl + Microsoft Graph): persistência local, upload assíncrono em streaming para OneDrive/SharePoint com retry/backoff, consolidação automática de planilhas por período, relatório final e testes."
+  ],
+  "exp_finnetTechnologies": ["PHP", "MySQL", "Python", "AWS DynamoDB", "React", "TypeScript", "openpyxl", "Microsoft Graph"],
 
   "exp_depsCompany": "DEPS Models",
   "exp_depsCompanyDescription": "Desenvolvimento de Software. Microempresa",
@@ -133,7 +137,7 @@
 
   "eduTsiTitle": "Tecnologia em Sistemas para Internet",
   "eduTsiDesc": "Curso superior focado no desenvolvimento de soluções web, abrangendo desde engenharia de software e estruturas de dados até a implementação de sistemas complexos e modernos.",
-  "eduTsiPeriod": "Fev 2024 - Atual",
+  "eduTsiPeriod": "Fev 2024 - Dez 2026",
   "eduTsiInstitution": "IFSul - Campus Charqueadas",
   "eduTsiLocation": "Charqueadas, RS",
   "eduTsiSubjects": "Engenharia de Software, Estruturas de Dados, Back-end, Front-end, POO, Banco de Dados, Segurança da Informação, JavaScript, Java, C, PHP, SQL",
@@ -146,7 +150,7 @@
   "eduTimesSubjects": "Conversação, Gramática, Vocabulário, Compreensão auditiva",
 
   "eduMainSubjects": "DISCIPLINAS E TECNOLOGIAS",
-  "eduFooterSuperiorInProgress": "Superior em andamento",
+  "eduFooterSuperiorInProgress": "Graduação concluída",
   "eduFooterCertifications": "AWS Certified Cloud Practitioner",
   "eduFooterContinuousLearning": "Aprendizado contínuo",
   "eduStatusCompleted": "Concluído",
@@ -191,6 +195,15 @@
   "developedBy": "Desenvolvido por Raul Lize",
   "allRightsReserved": "Todos os direitos reservados",
   
+  "terminalCommand": "./start --portfolio",
+  "terminalLines": [
+    "montando experiência",
+    "carregando formação",
+    "indexando projetos",
+    "conectando contatos",
+    "iniciando interface"
+  ],
+  "terminalReady": "pronto. bem-vindo.",
   "loading": "Carregando...",
   "preparingEnvironment": "Preparando o ambiente...",
   "loadingResources": "Carregando recursos...",

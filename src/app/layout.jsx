@@ -1,4 +1,4 @@
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Poppins, JetBrains_Mono } from "next/font/google";
 import ClientRootWrapper from "@/components/ui/ClientRootWrapper";
 import "./globals.css";
 import { LanguageProvider } from "@/hooks/useLanguage";
@@ -16,19 +16,33 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata = {
   title: "Raul Lize Teixeira | Engenheiro de Software",
-  description: "Portfólio profissional de Raul Lize Teixeira, Engenheiro de Software na Finnet e estudante de Tecnologia em Sistemas para Internet.",
+  description: "Portfólio profissional de Raul Lize Teixeira, Engenheiro de Software na Finnet e tecnólogo em Sistemas para Internet.",
   icons: {
-    icon: "/favicon.ico"
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" }
+    ],
+    apple: "/apple-touch-icon.png"
   }
+};
+
+export const viewport = {
+  themeColor: "#050816"
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR" className="dark">
       <body
-        className={`${inter.variable} ${poppins.variable} font-sans bg-black text-gray-100 overflow-x-hidden min-h-screen`}
+        className={`${inter.variable} ${poppins.variable} ${jetbrainsMono.variable} font-sans bg-black text-gray-100 overflow-x-hidden min-h-screen`}
       >
         <LanguageProvider>
           <ClientRootWrapper>

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import ClickSpark from "./ClickSpark";
 import LoadingScreen from './LoadingScreen';
 
@@ -21,16 +22,18 @@ const ClientRootWrapper = ({ children }) => {
         }}
         className="w-full overflow-x-hidden"
       >
-        <ClickSpark
-          sparkColor="#6366f1"
-          sparkSize={10}
-          sparkRadius={15}
-          sparkCount={8}
-          duration={400}
-          extraScale={1.0}
-        >
-          {children}
-        </ClickSpark>
+        <MotionConfig reducedMotion="user">
+          <ClickSpark
+            sparkColor="#38bdf8"
+            sparkSize={10}
+            sparkRadius={15}
+            sparkCount={8}
+            duration={400}
+            extraScale={1.0}
+          >
+            {children}
+          </ClickSpark>
+        </MotionConfig>
       </div>
     </>
   );

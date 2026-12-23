@@ -82,11 +82,14 @@ src/
   hooks/          # Language context
   i18n/           # pt-BR and en-US translations
 public/
-  icons/          # Language and institution icons
-  projects/       # Project screenshots
+  favicon.svg / favicon.ico / apple-touch-icon.png  # Browser and device icons
+  icons/          # Language flags and institution logos
+  projects/       # Project covers and gallery screenshots
   cv-*.pdf        # Downloadable CVs
 cv/               # CV HTML sources
 ```
+
+`public/projects` has one cover per project plus extra screenshots used by the multi-image galleries (Armazém Girassol, MIRC and CareFlow).
 
 ## Author
 

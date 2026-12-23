@@ -42,8 +42,12 @@
   "exp_finnetRole": "Mid-Level Systems Development Analyst",
   "exp_finnetPeriod": "Dec 2026 - Present",
   "exp_finnetType": "Full-time",
-  "exp_finnetResponsibilities": [],
-  "exp_finnetTechnologies": [],
+  "exp_finnetResponsibilities": [
+    "Cash Pooling (PHP/MySQL): new billing modalities, charging by root CNPJ, traffic traceability, XLSX spreadsheet standardization, and email delivery.",
+    "EDI contract versioning (Python + AWS DynamoDB / React + TypeScript): transactional and idempotent snapshots, validity periods, soft delete, history/audit, and reusable components for five squads.",
+    "XLS module (Python/openpyxl + Microsoft Graph): local persistence, asynchronous streaming upload to OneDrive/SharePoint with retry/backoff, automatic spreadsheet consolidation by period, final report, and tests."
+  ],
+  "exp_finnetTechnologies": ["PHP", "MySQL", "Python", "AWS DynamoDB", "React", "TypeScript", "openpyxl", "Microsoft Graph"],
 
   "exp_depsCompany": "DEPS Models",
   "exp_depsCompanyDescription": "Software Development. Microenterprise",
@@ -132,7 +136,7 @@
 
   "eduTsiTitle": "Internet Systems Technology",
   "eduTsiDesc": "Higher education focused on web solutions development, covering everything from software engineering and data structures to the implementation of complex and modern systems.",
-  "eduTsiPeriod": "Feb 2024 - Present",
+  "eduTsiPeriod": "Feb 2024 - Dec 2026",
   "eduTsiInstitution": "IFSul - Charqueadas Campus",
   "eduTsiLocation": "Charqueadas, RS - Brazil",
   "eduTsiSubjects": "Software Engineering, Data Structures, Back-end, Front-end, OOP, Databases, Information Security, JavaScript, Java, C, PHP, SQL",
@@ -145,7 +149,7 @@
   "eduTimesSubjects": "Conversation, Grammar, Vocabulary, Listening",
 
   "eduMainSubjects": "SUBJECTS & TECHNOLOGIES",
-  "eduFooterSuperiorInProgress": "Higher Ed in progress",
+  "eduFooterSuperiorInProgress": "Higher Education completed",
   "eduFooterCertifications": "AWS Certified Cloud Practitioner",
   "eduFooterContinuousLearning": "Continuous learning",
   "eduStatusCompleted": "Completed",
@@ -190,6 +194,15 @@
   "developedBy": "Developed by Raul Lize",
   "allRightsReserved": "All rights reserved",
   
+  "terminalCommand": "./start --portfolio",
+  "terminalLines": [
+    "loading experience",
+    "loading education",
+    "indexing projects",
+    "connecting contact",
+    "starting interface"
+  ],
+  "terminalReady": "ready. welcome.",
   "loading": "Loading...",
   "preparingEnvironment": "Preparing environment...",
   "loadingResources": "Loading resources...",

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useTranslation } from '@/i18n/useTranslation';
 import { Globe, Github, ChevronLeft, ChevronRight } from 'lucide-react';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 
 const ProjectCard = ({ title, description, images = [], siteUrl, githubUrl }) => {
   const { t } = useTranslation();
@@ -26,7 +27,21 @@ const ProjectCard = ({ title, description, images = [], siteUrl, githubUrl }) =>
   }, [hasMultipleImages, isPaused, images.length, currentImage]);
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-gray-800 bg-gray-900/80 backdrop-blur-sm hover:border-gray-700 transition-all h-full flex flex-col">
+    <SpotlightCard
+      className="group relative overflow-hidden rounded-xl backdrop-blur-sm transition-all h-full flex flex-col"
+      style={{
+        '--spotlight-card-surface': 'rgba(17, 24, 39, 0.8)',
+        '--spotlight-card-border': 'rgba(255, 255, 255, 0.08)',
+        '--spotlight-card-shadow': '0 18px 40px -24px rgba(0, 0, 0, 0.7)',
+        padding: 0,
+        borderRadius: '0.75rem',
+      }}
+      spotlightColor="#38bdf8"
+      intensity={0.14}
+      spotlightSize={280}
+      borderGlow={0.6}
+      proximity={60}
+    >
       <div
         className="aspect-video relative overflow-hidden"
         onMouseEnter={() => setIsPaused(true)}
@@ -125,7 +140,7 @@ const ProjectCard = ({ title, description, images = [], siteUrl, githubUrl }) =>
           )}
         </div>
       </div>
-    </div>
+    </SpotlightCard>
   );
 };
 

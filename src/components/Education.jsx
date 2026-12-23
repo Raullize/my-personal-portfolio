@@ -1,14 +1,22 @@
 "use client";
 
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from '@/i18n/useTranslation';
 import Image from 'next/image';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 import DecryptedText from '@/components/ui/DecryptedText';
 import FadeIn from '@/components/ui/FadeIn';
 import GradientText from '@/components/ui/GradientText';
-import { GraduationCap, Calendar, MapPin, Award, BookOpen } from 'lucide-react';
+import { GraduationCap, Calendar, MapPin, Award, BookOpen, ChevronDown } from 'lucide-react';
 
 const Education = () => {
   const { t } = useTranslation();
+  const [openSubjects, setOpenSubjects] = useState({});
+
+  const toggleSubjects = (index) => {
+    setOpenSubjects((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
   
   const educationItems = [
     {
@@ -16,8 +24,8 @@ const Education = () => {
       institution: t('eduTsiInstitution'),
       location: t('eduTsiLocation'),
       description: t('eduTsiDesc'),
-      status: 'inprogress',
-      statusLabel: t('eduStatusInProgress'),
+      status: 'completed',
+      statusLabel: t('eduStatusCompleted'),
       year: t('eduTsiPeriod'),
       subjects: t('eduTsiSubjects').split(', '),
       icon: 'ifsul'
@@ -96,7 +104,21 @@ const Education = () => {
               delay={0.2 + (index * 0.1)}
               className="h-full"
             >
-              <div className="h-full bg-gray-900/40 backdrop-blur-sm border border-gray-800 rounded-3xl p-8 hover:border-primary-500/30 transition-all hover:shadow-lg hover:shadow-primary-500/5 group relative overflow-hidden">
+              <SpotlightCard
+                className="h-full group relative overflow-hidden rounded-3xl backdrop-blur-sm transition-all"
+                style={{
+                  '--spotlight-card-surface': 'rgba(17, 24, 39, 0.4)',
+                  '--spotlight-card-border': 'rgba(255, 255, 255, 0.08)',
+                  '--spotlight-card-shadow': 'none',
+                  padding: '2rem',
+                  borderRadius: '1.5rem',
+                }}
+                spotlightColor="#38bdf8"
+                intensity={0.12}
+                spotlightSize={320}
+                borderGlow={0.5}
+                proximity={60}
+              >
                 <div className="flex justify-between items-start mb-6">
                   {/* Institution Icon */}
                   <div className="w-12 h-12 rounded-xl bg-gray-800/50 flex items-center justify-center border border-gray-700 group-hover:border-primary-500/30 transition-colors">
@@ -144,22 +166,48 @@ const Education = () => {
                   {item.description}
                 </p>
                 
-                <div>
-                  <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
-                    {t('eduMainSubjects')}
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {item.subjects.map((subject, idx) => (
-                      <span 
-                        key={idx}
-                        className="px-3 py-1.5 rounded-full bg-gray-800/40 border border-gray-700/50 text-gray-300 text-xs hover:bg-gray-800 hover:border-primary-500/30 transition-colors"
+                <div className="mt-2 border-t border-white/5 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => toggleSubjects(index)}
+                    aria-expanded={Boolean(openSubjects[index])}
+                    aria-controls={`education-subjects-${index}`}
+                    className="flex w-full items-center justify-between gap-2 rounded-md text-left text-xs font-bold uppercase tracking-wider text-gray-500 transition-colors hover:text-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
+                  >
+                    <span>{t('eduMainSubjects')}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
+                        openSubjects[index] ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {openSubjects[index] && (
+                      <motion.div
+                        id={`education-subjects-${index}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeInOut' }}
+                        className="overflow-hidden"
                       >
-                        {subject}
-                      </span>
-                    ))}
-                  </div>
+                        <div className="flex flex-wrap gap-2 pt-3">
+                          {item.subjects.map((subject, idx) => (
+                            <span
+                              key={idx}
+                              className="px-3 py-1.5 rounded-full bg-gray-800/40 border border-gray-700/50 text-gray-300 text-xs hover:bg-gray-800 hover:border-primary-500/30 transition-colors"
+                            >
+                              {subject}
+                            </span>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </div>
+              </SpotlightCard>
             </FadeIn>
           ))}
         </div>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, MapPin, ChevronDown, Briefcase } from 'lucide-react';
 import { useTranslation } from '@/i18n/useTranslation';
+import SpotlightCard from '@/components/ui/SpotlightCard';
 
 const ExperienceCard = ({ item, index }) => {
   const [isOpen, setIsOpen] = useState(index === 0); // Open first item by default
@@ -13,16 +14,28 @@ const ExperienceCard = ({ item, index }) => {
     <div className="relative pl-8 md:pl-0">
       <div className="absolute left-[-17px] md:left-[-39px] top-6 w-3 h-3 rounded-full bg-blue-500 border-2 border-black z-20"></div>
 
-      <motion.div
-        initial={false}
-        className={`
-          relative bg-gray-900/60 backdrop-blur-sm border rounded-2xl overflow-hidden transition-all duration-300
-          ${isOpen ? 'border-blue-500/50 shadow-lg shadow-blue-900/20' : 'border-gray-800 hover:border-gray-700'}
-        `}
+      <SpotlightCard
+        className="relative rounded-2xl overflow-hidden backdrop-blur-sm transition-all duration-300"
+        style={{
+          '--spotlight-card-surface': 'rgba(17, 24, 39, 0.6)',
+          '--spotlight-card-border': isOpen
+            ? 'rgba(59, 130, 246, 0.5)'
+            : 'rgba(255, 255, 255, 0.08)',
+          '--spotlight-card-shadow': isOpen
+            ? '0 10px 30px -10px rgba(30, 58, 138, 0.4)'
+            : 'none',
+          padding: 0,
+          borderRadius: '1rem',
+        }}
+        spotlightColor="#38bdf8"
+        intensity={0.1}
+        spotlightSize={300}
+        borderGlow={0.5}
+        proximity={60}
       >
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="w-full text-left p-6 flex justify-between items-start gap-4 focus:outline-none"
+          className="w-full text-left p-6 flex justify-between items-start gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400/60"
         >
           <div className="space-y-2 flex-1">
             <h3 className="text-xl md:text-2xl font-bold text-white">
@@ -134,7 +147,7 @@ const ExperienceCard = ({ item, index }) => {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </SpotlightCard>
     </div>
   );
 };

@@ -5,6 +5,7 @@ import DecryptedText from '@/components/ui/DecryptedText';
 import FadeIn from '@/components/ui/FadeIn';
 import GradientText from '@/components/ui/GradientText';
 import { Phone, Mail, Github, Linkedin, Send, FileDown } from 'lucide-react';
+import StarBorder from '@/components/ui/StarBorder';
 
 const Contact = () => {
   const { t, language } = useTranslation();
@@ -112,22 +113,48 @@ const Contact = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a
+                <StarBorder
+                  as="a"
                   href="mailto:raullizeteixeira@gmail.com"
-                  className="inline-flex items-center justify-center px-6 sm:px-8 py-3 rounded-full bg-gradient-to-r from-primary-600 to-accent-600 text-white font-medium hover:from-primary-700 hover:to-accent-700 transition-colors"
+                  className="text-white"
+                  style={{ padding: '0.75rem 2rem' }}
+                  color="#60a5fa"
+                  trailColor="#22d3ee"
+                  backgroundColor="rgba(37, 99, 235, 0.25)"
+                  borderColor="rgba(96, 165, 250, 0.35)"
+                  textColor="#ffffff"
+                  radius={999}
+                  thickness={1}
+                  duration={4}
+                  glow={0.55}
+                  hover="brighten"
+                  clickPulse={false}
                 >
-                  <Send className="h-5 w-5 mr-2" />
+                  <Send className="h-5 w-5" />
                   {t('send')}
-                </a>
-                
-                <a
+                </StarBorder>
+
+                <StarBorder
+                  as="a"
                   href={cvFile}
                   download
-                  className="inline-flex items-center justify-center px-6 sm:px-8 py-3 rounded-full bg-gray-800 hover:bg-gray-700 text-white font-medium border border-gray-700 hover:border-gray-600 transition-colors"
+                  className="text-white"
+                  style={{ padding: '0.75rem 2rem' }}
+                  color="#93c5fd"
+                  trailColor="#38bdf8"
+                  backgroundColor="rgba(17, 24, 39, 0.8)"
+                  borderColor="rgba(148, 163, 184, 0.25)"
+                  textColor="#ffffff"
+                  radius={999}
+                  thickness={1}
+                  duration={4}
+                  glow={0.5}
+                  hover="brighten"
+                  clickPulse={false}
                 >
-                  <FileDown className="h-5 w-5 mr-2" />
+                  <FileDown className="h-5 w-5" />
                   {t('downloadCV')}
-                </a>
+                </StarBorder>
               </div>
             </div>
           </FadeIn>
