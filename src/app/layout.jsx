@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Raul Lize Teixeira | Engenheiro de Software",
+  title: "Raul Lize Teixeira | Software Engineer",
   description: "Portfólio profissional de Raul Lize Teixeira, Engenheiro de Software na Finnet e tecnólogo em Sistemas para Internet.",
   icons: {
     icon: [

@@ -25,6 +25,10 @@
   
   "professionalProfile": "Escolhi o desenvolvimento de software pelo impacto de transformar problemas complexos em produtos eficientes. Além da parte técnica, valorizo comunicação clara, trabalho em equipe e postura proativa para aprendizado contínuo. Atualmente, estou focado em evoluir em arquitetura, design systems e desenvolvimento assistido por IA, sempre com revisão humana e foco em qualidade.",
   "technologies": "Tecnologias e Ferramentas",
+  "techStackSubtitle": "Ferramentas que já passaram pelos meus projetos",
+  "techCategoryBackend": "Back-end & Dados",
+  "techCategoryFrontend": "Front-end & Ferramentas",
+  "techCategoryCloud": "Cloud, Observabilidade & IA",
   "basic": "Básico",
   "intermediate": "Intermediário",
   "advanced": "Avançado",

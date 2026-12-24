@@ -46,6 +46,7 @@ module.exports = {
         'bounce-slow': 'bounce 3s ease-in-out infinite',
         'gradient-x': 'gradient-x 8s linear infinite',
         'blink': 'blink 1s step-end infinite',
+        'logo-loop': 'logo-loop 42s linear infinite',
       },
       keyframes: {
         'gradient-x': {
@@ -55,6 +56,10 @@ module.exports = {
         blink: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0' },
+        },
+        'logo-loop': {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
         },
       },
     },
