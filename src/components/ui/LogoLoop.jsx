@@ -1,6 +1,6 @@
 'use client';
 
-import { TECH_ICONS } from '@/components/ui/techIcons';
+import { TECH_ICONS } from '@/lib/techIcons';
 
 const FADE_MASK = 'linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%)';
 
