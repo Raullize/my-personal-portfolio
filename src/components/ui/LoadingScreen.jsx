@@ -3,22 +3,99 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "@/i18n/useTranslation";
 
-const MIN_DURATION = 1800;
-const FADE_DURATION = 700;
-const BAR_BLOCKS = 24;
+const MIN_DURATION = 2200;
+const FADE_DURATION = 600;
+const BAR_BLOCKS = 20;
+
+const DOCKER_LINES = [
+  {
+    threshold: 4,
+    content: <span className="text-gray-500">[+] Running 4/4</span>,
+  },
+  {
+    threshold: 13,
+    content: (
+      <>
+        <span className="font-bold text-emerald-400">✔</span>{" "}
+        <span className="text-blue-300">Network portfolio_default</span>
+        {"  "}
+        <span className="text-emerald-400">Created</span>
+      </>
+    ),
+  },
+  {
+    threshold: 22,
+    content: (
+      <>
+        <span className="font-bold text-emerald-400">✔</span>{" "}
+        <span className="text-blue-300">Container portfolio-db</span>
+        {"     "}
+        <span className="text-emerald-400">Started</span>
+      </>
+    ),
+  },
+  {
+    threshold: 31,
+    content: (
+      <>
+        <span className="font-bold text-emerald-400">✔</span>{" "}
+        <span className="text-blue-300">Container portfolio-app</span>
+        {"    "}
+        <span className="text-emerald-400">Started</span>
+      </>
+    ),
+  },
+  {
+    threshold: 40,
+    content: (
+      <>
+        <span className="font-bold text-emerald-400">✔</span>{" "}
+        <span className="text-blue-300">Container portfolio-proxy</span>
+        {"  "}
+        <span className="text-emerald-400">Started</span>
+      </>
+    ),
+  },
+  {
+    threshold: 54,
+    content: <span className="text-gray-500">Attaching to portfolio-app</span>,
+  },
+  {
+    threshold: 68,
+    content: (
+      <>
+        <span className="text-blue-300">portfolio-app</span>
+        {"  "}
+        <span className="text-gray-500">|</span>{" "}
+        <span className="text-gray-100">▲ Next.js 15.3.8</span>
+      </>
+    ),
+  },
+  {
+    threshold: 82,
+    content: (
+      <>
+        <span className="text-blue-300">portfolio-app</span>
+        {"  "}
+        <span className="text-gray-500">|</span>{" "}
+        <span className="font-bold text-emerald-400">✓</span>{" "}
+        <span className="text-gray-100">Ready in 1.8s</span>
+      </>
+    ),
+  },
+];
 
 const LoadingScreen = ({ onLoadingComplete }) => {
   const [progress, setProgress] = useState(0);
   const [hasCompleted, setHasCompleted] = useState(false);
   const [isMounted, setIsMounted] = useState(true);
   const rafRef = useRef(null);
+  const timeoutRefs = useRef([]);
   const completionHandled = useRef(false);
   const onCompleteRef = useRef(onLoadingComplete);
   onCompleteRef.current = onLoadingComplete;
 
   const { t } = useTranslation();
-  const linesValue = t("terminalLines");
-  const lines = Array.isArray(linesValue) ? linesValue : [];
 
   useEffect(() => {
     const prefersReducedMotion =
@@ -40,29 +117,35 @@ const LoadingScreen = ({ onLoadingComplete }) => {
       completionHandled.current = true;
       setHasCompleted(true);
 
-      window.setTimeout(() => {
-        onCompleteRef.current?.();
-      }, 350);
+      timeoutRefs.current.push(
+        window.setTimeout(() => {
+          onCompleteRef.current?.();
+        }, 300)
+      );
 
-      window.setTimeout(() => {
-        setIsMounted(false);
-      }, FADE_DURATION + 350);
+      timeoutRefs.current.push(
+        window.setTimeout(() => {
+          setIsMounted(false);
+        }, FADE_DURATION + 350)
+      );
     };
 
     rafRef.current = requestAnimationFrame(tick);
 
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      timeoutRefs.current.forEach((timeout) => clearTimeout(timeout));
+      timeoutRefs.current = [];
     };
   }, []);
 
   if (!isMounted) return null;
 
   const filledBlocks = Math.round((progress / 100) * BAR_BLOCKS);
-  const progressBar = `${"█".repeat(filledBlocks)}${"░".repeat(
+  const progressBar = `${"#".repeat(filledBlocks)}${".".repeat(
     Math.max(0, BAR_BLOCKS - filledBlocks)
   )}`;
-  const isReady = progress >= 100;
+  const progressLabel = `${String(Math.round(progress)).padStart(3, "0")}%`;
 
   return (
     <div
@@ -77,81 +160,48 @@ const LoadingScreen = ({ onLoadingComplete }) => {
       }}
     >
       <div
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(37,99,235,0.16),transparent_55%)]"
+        className="absolute inset-0"
         aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.13), transparent 55%), radial-gradient(circle at 80% 90%, rgba(34, 211, 238, 0.06), transparent 45%)",
+        }}
       />
 
-      <div className="relative w-full max-w-2xl">
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/70 shadow-2xl shadow-blue-950/30 backdrop-blur-xl">
-          <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-            <span className="ml-2 font-mono text-[11px] text-gray-500 sm:text-xs">
-              raul@portfolio: ~
-            </span>
-            <span className="ml-auto font-mono text-[10px] uppercase tracking-widest text-gray-600">
-              zsh
-            </span>
-          </div>
+      <div className="relative w-full max-w-[900px] font-mono text-gray-300">
+        <div className="mb-4 text-[10px] text-gray-300 sm:text-[13px]">
+          <span className="text-cyan-400">raul@portfolio</span>{" "}
+          <span className="text-gray-500">$</span>{" "}
+          <span className="text-gray-100">docker compose up -d</span>
+        </div>
 
-          <div className="space-y-1.5 p-4 font-mono text-xs leading-relaxed text-gray-300 sm:p-6 sm:text-sm">
-            <p>
-              <span className="text-cyan-400">raul@portfolio</span>
-              <span className="text-gray-600">:</span>
-              <span className="text-blue-400">~</span>
-              <span className="text-gray-600">$</span>{" "}
-              <span className="text-gray-100">{t("terminalCommand")}</span>
-            </p>
+        <div className="space-y-1 text-[10px] leading-relaxed sm:text-[13px]">
+          {DOCKER_LINES.map((line) => {
+            const isVisible = progress >= line.threshold;
 
-            <div className="space-y-1 pt-2">
-              {lines.map((line, index) => {
-                const threshold = (index / Math.max(1, lines.length)) * 100;
-                const isVisible = progress >= threshold;
+            return (
+              <div
+                key={line.threshold}
+                className="whitespace-pre"
+                style={{
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? "translateY(0)" : "translateY(4px)",
+                  transition: "opacity 180ms ease, transform 180ms ease",
+                }}
+              >
+                {line.content}
+              </div>
+            );
+          })}
+        </div>
 
-                return (
-                  <p
-                    key={line}
-                    className="flex items-center gap-2"
-                    style={{
-                      opacity: isVisible ? 1 : 0,
-                      transform: isVisible ? "translateY(0)" : "translateY(4px)",
-                      transition: "opacity 300ms ease, transform 300ms ease",
-                    }}
-                  >
-                    <span className="text-emerald-400">[</span>
-                    <span className="text-emerald-400">ok</span>
-                    <span className="text-emerald-400">]</span>
-                    <span>{line}</span>
-                  </p>
-                );
-              })}
-            </div>
-
-            <p
-              className="flex items-center gap-2 pt-2 text-gray-100"
-              style={{
-                opacity: isReady ? 1 : 0,
-                transition: "opacity 300ms ease",
-              }}
-            >
-              <span className="text-blue-400">&gt;</span>
-              <span>{t("terminalReady")}</span>
-              <span
-                className="inline-block h-4 w-2 animate-blink bg-cyan-400 align-middle"
-                aria-hidden="true"
-              />
-            </p>
-
-            <div className="flex items-center gap-2 pt-2 text-[10px] text-gray-500 sm:text-xs">
-              <span className="text-gray-600">[</span>
-              <span className="tracking-tight text-blue-400">{progressBar}</span>
-              <span className="text-gray-600">]</span>
-              <span className="tabular-nums text-gray-400">
-                {Math.round(progress)}%
-              </span>
-            </div>
-          </div>
+        <div className="mt-6 flex items-center gap-0.5 overflow-hidden whitespace-nowrap text-[10px] text-gray-500 sm:text-xs">
+          <span>[</span>
+          <span className="text-emerald-400">{progressBar}</span>
+          <span>]</span>
+          <span className="ml-2 tabular-nums text-gray-400">
+            {progressLabel}
+          </span>
         </div>
       </div>
     </div>
