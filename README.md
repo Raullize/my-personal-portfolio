@@ -91,6 +91,17 @@ cv/               # CV HTML sources
 
 `public/projects` has one cover per project plus extra screenshots used by the multi-image galleries (Armazém Girassol, MIRC and CareFlow).
 
+## Configuration
+
+General settings are in `src/config/portfolio.js`:
+
+- `openToWork`: when `true`, the final contact section states you're open to new opportunities; when `false`, it shows the contact options only.
+- `githubUsername`: GitHub user displayed in the "Building in public" contributions section.
+- `linkedinUrl`: LinkedIn profile linked from the "Building in public" section.
+- `contributionMonths`: number of months (1–12) shown in the contributions graph.
+
+The contributions data is fetched server-side from GitHub's public contributions page, with a cached fallback, by `src/app/api/github-contributions/route.js`. LinkedIn posts shown in that section are curated in `src/config/linkedinPosts.js`.
+
 ## Author
 
 - **Raul Lize**
