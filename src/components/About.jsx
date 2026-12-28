@@ -126,7 +126,7 @@ const About = () => {
           </div>
           
           <FadeIn direction="up" delay={0.6}>
-            <div className="mt-12 pt-8 border-t border-gray-800">
+            <div className="mt-14 md:mt-16">
               <div className="text-center mb-10">
                 <h3 className="text-2xl md:text-3xl font-bold mb-3 font-heading">
                   <GradientText
