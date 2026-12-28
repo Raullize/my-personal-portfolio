@@ -14,11 +14,11 @@ const NOTE_FILES = ['AGENTS.md', 'skill', 'plan.md', 'diff', 'review'];
 
 const FolderNote = ({ file, title, sub, stamp, accent }) => (
   <div
-    className="flex h-full w-full flex-col p-3"
+    className="flex h-full w-full flex-col p-4"
     style={{ backgroundColor: accent ? '#dce8f4' : 'transparent' }}
   >
     <span
-      className={`flex items-center gap-1.5 font-mono text-[9px] font-medium ${
+      className={`flex items-center gap-1.5 font-mono text-[10px] font-medium ${
         accent ? 'text-[#2362a2]' : 'text-[#3f6289]'
       }`}
     >
@@ -29,18 +29,18 @@ const FolderNote = ({ file, title, sub, stamp, accent }) => (
       />
       {file}
     </span>
-    <strong className="mt-2 block font-heading text-[13.5px] font-semibold leading-[1.22] tracking-[-0.01em] text-[#0f1f35]">
+    <strong className="mt-2.5 block font-heading text-[16px] font-semibold leading-[1.22] tracking-[-0.01em] text-[#0f1f35]">
       {title}
     </strong>
     <span
-      className={`mt-1 block text-[9.5px] leading-[1.4] ${
+      className={`mt-1.5 block text-[11px] leading-[1.42] ${
         accent ? 'text-[#4e627a]' : 'text-[#566579]'
       }`}
     >
       {sub}
     </span>
     {stamp && (
-      <span className="mt-auto inline-flex w-fit -rotate-3 items-center rounded border-[1.5px] border-primary-600/45 px-1.5 py-0.5 font-mono text-[7px] font-semibold uppercase tracking-[0.08em] text-primary-700/85">
+      <span className="mt-auto inline-flex w-fit -rotate-3 items-center rounded border-[1.5px] border-primary-600/45 px-2 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.08em] text-primary-700/85">
         {stamp}
       </span>
     )}
@@ -150,7 +150,7 @@ const AIWorkflow = () => {
           <FadeIn direction="up" delay={0.2}>
             <div
               ref={stageRef}
-              className="flex min-h-[520px] flex-col items-center justify-center sm:min-h-[600px]"
+              className="flex min-h-[600px] flex-col items-center justify-center pt-16 sm:min-h-[660px] sm:pt-0"
             >
               <Folder
                 key={`${folderKey}-${compact ? 'compact' : 'wide'}`}
@@ -158,7 +158,7 @@ const AIWorkflow = () => {
                 color="#2f4f6d"
                 paperColor="#eef3f9"
                 tabPosition="left"
-                size={1.3}
+                size={1.5}
                 layout={compact ? 'stack' : 'spread'}
                 mode="flap"
                 variant="solid"
