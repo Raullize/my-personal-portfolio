@@ -1,5 +1,4 @@
-// Posts exibidos na seção "Construindo em público".
-// Atualize a lista quando publicar algo novo no LinkedIn.
+// Posts shown in the "Building in public" section. Update when publishing a new one.
 export const linkedinPosts = [
   {
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7520811080596738048/',

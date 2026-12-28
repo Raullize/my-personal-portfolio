@@ -1,16 +1,15 @@
-// Configurações gerais do portfólio.
+// General portfolio settings.
 export const portfolioConfig = {
-  // true: a seção final fala que você está aberto a vagas e colaborações.
-  // false: a seção final mostra apenas contato.
-  openToWork: false,
+  // true: final section shows you're open to opportunities; false: contact info only.
+  openToWork: true,
 
-  // Usuário do GitHub usado na seção "Construindo em público".
+  // GitHub username shown in the "Building in public" section.
   githubUsername: 'Raullize',
 
-  // Perfil do LinkedIn usado no botão "Seguir no LinkedIn".
+  // LinkedIn profile linked from the "Building in public" section.
   linkedinUrl: 'https://linkedin.com/in/raullizeteixeira/',
 
-  // Quantidade de meses exibidos no gráfico de contribuições (1 a 12).
+  // Number of months shown in the contributions graph (1-12).
   contributionMonths: 12,
 };
 

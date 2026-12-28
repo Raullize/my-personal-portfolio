@@ -41,15 +41,11 @@ const ExperienceCard = ({ item, index }) => {
             <h3 className="text-xl md:text-2xl font-bold text-white">
               {item.company}
             </h3>
-
-            {/* Company Description */}
             {item.companyDescription && (
               <div className="text-sm text-gray-500 italic">
                 {item.companyDescription}
               </div>
             )}
-            
-            {/* Last Role / Current Role Display */}
             {item.roles && item.roles.length > 0 && (
               <div className="text-lg text-gray-300 font-medium mt-1">
                 {item.roles[0].title}
@@ -88,8 +84,6 @@ const ExperienceCard = ({ item, index }) => {
               <div className="px-6 pb-6 pt-0 space-y-8 border-t border-gray-800/50 mt-2">
                 {item.roles.map((role, rIdx) => (
                   <div key={rIdx} className={`relative ${item.roles.length > 1 && rIdx !== item.roles.length - 1 ? 'pb-8 border-b border-gray-800/50' : ''}`}>
-                    
-                    {/* Role Header */}
                     <div className="mb-5 pt-4">
                       <h4 className="text-lg font-bold text-blue-400 flex items-center gap-2">
                         <Briefcase className="w-4 h-4" />
@@ -105,8 +99,6 @@ const ExperienceCard = ({ item, index }) => {
                         </div>
                       </div>
                     </div>
-
-                    {/* Responsibilities */}
                     {role.responsibilities.length > 0 && (
                       <div>
                         <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
@@ -122,8 +114,6 @@ const ExperienceCard = ({ item, index }) => {
                         </ul>
                       </div>
                     )}
-
-                    {/* Technologies */}
                     {role.technologies.length > 0 && (
                       <div className="mt-6">
                         <h4 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">

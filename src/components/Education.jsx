@@ -120,7 +120,6 @@ const Education = () => {
                 proximity={60}
               >
                 <div className="flex justify-between items-start mb-6">
-                  {/* Institution Icon */}
                   <div className="w-12 h-12 rounded-xl bg-gray-800/50 flex items-center justify-center border border-gray-700 group-hover:border-primary-500/30 transition-colors">
                     <Image
                       src={item.icon === 'ifsul' ? '/icons/ifsul-symbol.svg' : '/icons/times-symbol.png'}
@@ -131,8 +130,6 @@ const Education = () => {
                       unoptimized
                     />
                   </div>
-                  
-                  {/* Status Badge */}
                   {item.status === 'inprogress' ? (
                     <span className="bg-primary-600/20 text-primary-300 border border-primary-500/30 text-xs font-bold px-4 py-1.5 rounded-full">
                       {item.statusLabel}
@@ -211,8 +208,6 @@ const Education = () => {
             </FadeIn>
           ))}
         </div>
-
-        {/* Footer Stats */}
         <FadeIn direction="up" delay={0.4}>
           <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 pt-8 border-t border-gray-800/50">
             {footerStats.map((stat, index) => (

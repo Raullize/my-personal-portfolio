@@ -10,10 +10,10 @@ const translations = {
 };
 
 /**
- * Registra um novo idioma no sistema de tradução
- * @param {string} languageCode - Código do idioma (ex: 'fr-FR', 'es-ES')
- * @param {Object} translationData - Objeto com as traduções
- * @returns {boolean} - Sucesso ou falha no registro
+ * Registers a new language in the translation system.
+ * @param {string} languageCode - Language code (e.g. 'fr-FR', 'es-ES')
+ * @param {Object} translationData - Object containing the translations
+ * @returns {boolean} - Whether registration succeeded
  */
 export const registerLanguage = (languageCode, translationData) => {
   if (!languageCode || typeof languageCode !== 'string') {

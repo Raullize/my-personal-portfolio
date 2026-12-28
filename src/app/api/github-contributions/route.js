@@ -79,7 +79,7 @@ const buildRange = (availableDays, months) => {
   const todayIso = toIsoDate(now);
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, now.getUTCDate()));
 
-  // Alinha o início em um domingo para o gráfico formar colunas de semanas.
+  // Align the start to Sunday so the calendar forms full week columns.
   start.setUTCDate(start.getUTCDate() - start.getUTCDay());
 
   const byDate = new Map(availableDays.map(day => [day.date, day]));
