@@ -1,4 +1,5 @@
 import About from '@/components/About';
+import AIWorkflow from '@/components/AIWorkflow';
 import Experience from '@/components/Experience';
 import Education from '@/components/Education';
 import Contact from '@/components/Contact';
@@ -15,6 +16,7 @@ export default function Home() {
       <ScrollToTop />
       <Header />
       <About />
+      <AIWorkflow />
       <Experience />
       <Education />
       <Projects />
