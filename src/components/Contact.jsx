@@ -6,11 +6,15 @@ import FadeIn from '@/components/ui/FadeIn';
 import GradientText from '@/components/ui/GradientText';
 import { Phone, Mail, Github, Linkedin, Send, FileDown } from 'lucide-react';
 import StarBorder from '@/components/ui/StarBorder';
+import { portfolioConfig } from '@/config/portfolio';
 
 const Contact = () => {
   const { t, language } = useTranslation();
   
   const cvFile = language === 'pt-BR' ? '/cv-raul-pt-br.pdf' : '/cv-raul-en.pdf';
+  const isOpenToWork = portfolioConfig.openToWork;
+  const titleKey = isOpenToWork ? 'contactOpenTitle' : 'contactTitle';
+  const descriptionKey = isOpenToWork ? 'contactOpenDescription' : 'contactDescription';
   
   const contactInfo = [
     {
@@ -61,12 +65,13 @@ const Contact = () => {
                 colors={["#1d4ed8", "#3b82f6", "#22d3ee", "#1d4ed8"]}
                 animationSpeed={2.5}
               >
-                {t('contactTitle')}
+                {t(titleKey)}
               </GradientText>
             </h2>
             <div className="text-lg text-gray-300">
               <DecryptedText
-                text={t('contactDescription')}
+                key={t(descriptionKey)}
+                text={t(descriptionKey)}
                 speed={60}
                 maxIterations={10}
                 sequential={true}
@@ -106,11 +111,13 @@ const Contact = () => {
           
           <FadeIn direction="up" delay={0.6}>
             <div className="mt-12 md:mt-16 text-center">
-              <p className="text-gray-400 mb-6 text-balance">
-                {t('contactMessage1')}
-                <br className="hidden sm:block" />
-                {t('contactMessage2')}
-              </p>
+              {isOpenToWork && (
+                <p className="text-gray-400 mb-6 text-balance">
+                  {t('contactMessage1')}
+                  <br className="hidden sm:block" />
+                  {t('contactMessage2')}
+                </p>
+              )}
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <StarBorder
