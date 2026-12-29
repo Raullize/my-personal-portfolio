@@ -1,7 +1,7 @@
 // General portfolio settings.
 export const portfolioConfig = {
   // true: final section shows you're open to opportunities; false: contact info only.
-  openToWork: true,
+  openToWork: false,
 
   // GitHub username shown in the "Building in public" section.
   githubUsername: 'Raullize',
