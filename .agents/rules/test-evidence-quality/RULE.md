@@ -4,7 +4,7 @@ description: Requires tests to prove a business rule or behavior, not just to ex
 document_type: rule
 severity: blocking
 applies_when:
-  - closing any story or feature that claims to be tested
+  - closing any feature that claims to be tested
   - evaluating whether a test is meaningful
 max_lines: 60
 ---

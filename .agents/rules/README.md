@@ -16,30 +16,34 @@ limits.
 
 | Rule | Severity | Applies to |
 | --- | --- | --- |
-| [tdd-bdd-before-implementation](./tdd-bdd-before-implementation/RULE.md) | Blocking | Order between test and code |
+| [feature-workflow](./feature-workflow/RULE.md) | Blocking | Feature phases, modes and gates |
+| [git-workflow](./git-workflow/RULE.md) | Blocking | Branches, commit, merge, tag and push |
+| [tdd-bdd-before-implementation](./tdd-bdd-before-implementation/RULE.md) | Blocking | Test-first order and refactor only after green |
 | [test-evidence-quality](./test-evidence-quality/RULE.md) | Blocking | Quality of proof and evidence |
-| [refactor-after-functional-green](./refactor-after-functional-green/RULE.md) | Blocking | Post-green cleanup stage |
-| [clean-code-readable-names](./clean-code-readable-names/RULE.md) | Strongly recommended | Names and readability |
-| [architecture-boundaries-and-solid](./architecture-boundaries-and-solid/RULE.md) | Blocking | Boundaries, SOLID, dependency direction |
-| [main-push-quality-and-versioning](./main-push-quality-and-versioning/RULE.md) | Blocking | Closing, commit, tag and push |
 | [commit-conventions](./commit-conventions/RULE.md) | Blocking | Commit message format |
 | [no-silent-refactors](./no-silent-refactors/RULE.md) | Blocking | Scope of changes |
 | [no-hallucination](./no-hallucination/RULE.md) | Blocking | Verification of library/API facts |
 | [security-and-secrets](./security-and-secrets/RULE.md) | Blocking | Secrets, credentials and data handling |
 
+> Structural and style rules (`clean-code-readable-names`,
+> `architecture-boundaries-and-solid`) are optional rule packs under
+> `optional/rules/` and installed by the init script when relevant.
+
 ## Complement map
 
 ```
+feature-workflow
+  └─ gates the whole lifecycle (spec -> plan -> execute -> validate -> commit)
+git-workflow
+  └─ branches (main/develop/feature), commit authorization, merge/tag/push
 tdd-bdd-before-implementation
   └─ test-evidence-quality
-       └─ refactor-after-functional-green
-            ├─ clean-code-readable-names
-            └─ architecture-boundaries-and-solid
-                 └─ main-push-quality-and-versioning
-                      └─ commit-conventions
+       └─ commit-conventions
 no-silent-refactors ── guards the scope of every rule above
 no-hallucination   ── guards every code-generating skill
 security-and-secrets ── applies before any commit
+
+optional/rules: clean-code-readable-names, architecture-boundaries-and-solid
 ```
 
 A rule may complement other rules and skills; it never contradicts them.

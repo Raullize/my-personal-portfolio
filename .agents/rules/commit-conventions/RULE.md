@@ -21,7 +21,7 @@ reader (human or model) to understand what happened and why.
    `feat(auth): add password reset`, `fix(cart): total without discount`.
 2. `type` in: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`,
    `build`, `ci`, `style`.
-3. One story/concern per commit. Selective staging only.
+3. One concern per commit. Selective staging only.
 4. If the project mandates it, add the `Generated-by-AI: <model>` footer
    declaring AI authorship.
 5. Do not amend commits that were already pushed.

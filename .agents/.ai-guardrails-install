@@ -1,8 +1,8 @@
 {
   "tool": "ai-guardrails",
   "versioned": "yes",
-  "prompts": "no",
-  "mode": "3",
-  "packs": "0,1,2,3,4,5,6",
+  "workflow": "feature-phases",
+  "rules": "0,1",
+  "packs": "0,1,2,3,4,5,6,7",
   "root_agents": "generated"
 }
