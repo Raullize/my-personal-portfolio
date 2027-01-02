@@ -345,7 +345,7 @@ const link = (gl, fragmentSource) => {
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  return { program, uniforms: {} };
+  return { program, uniforms: {} as Record<string, any> };
 };
 
 const resolve = (gl, item) => {
@@ -446,10 +446,10 @@ const GradientASCII = ({
   className = '',
   style,
   ...rest
-}) => {
-  const containerRef = useRef(null);
-  const canvasRef = useRef(null);
-  const wakeRef = useRef(null);
+}: any) => {
+  const containerRef = useRef<any>(null);
+  const canvasRef = useRef<any>(null);
+  const wakeRef = useRef<any>(null);
   const palette = (Array.isArray(colors) && colors.length ? colors : DEFAULT_COLORS).slice(0, MAX_COLORS);
   const settings = {
     colors: palette.length > 1 ? palette : [palette[0], palette[0]],

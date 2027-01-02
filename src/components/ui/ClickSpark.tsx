@@ -11,10 +11,10 @@ const ClickSpark = ({
     easing = "ease-out",
     extraScale = 1.0,
     children
-}) => {
-    const canvasRef = useRef(null);
-    const sparksRef = useRef([]);
-  const startTimeRef = useRef(null);
+}: any) => {
+    const canvasRef = useRef<any>(null);
+    const sparksRef = useRef<any[]>([]);
+  const startTimeRef = useRef<any>(null);
 
     useEffect(() => {
         const canvas = canvasRef.current;

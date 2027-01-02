@@ -38,7 +38,7 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const parseColor = (() => {
-  let context = null;
+  let context: CanvasRenderingContext2D | null = null;
   const cache = new Map();
   return value => {
     const key = String(value);
@@ -336,7 +336,7 @@ const link = (gl, vertexSource, fragmentSource, names) => {
     gl.deleteProgram(program);
     return null;
   }
-  const uniforms = {};
+  const uniforms: Record<string, any> = {};
   names.forEach(name => {
     uniforms[name] = gl.getUniformLocation(program, name);
   });
@@ -555,8 +555,8 @@ const isClear = color => !color || color === 'transparent' || /rgba?\([^)]*[,/]\
 
 const drawText = (ctx, element, x, y, width, style) => {
   const text = Array.from(element.childNodes)
-    .filter(node => node.nodeType === 3)
-    .map(node => node.textContent)
+    .filter((node: ChildNode) => node.nodeType === 3)
+    .map((node: ChildNode) => node.textContent)
     .join('')
     .trim();
   if (!text) return;
@@ -744,7 +744,7 @@ const DOC_BLOCK_STYLE = {
 };
 const PHOTO_STYLE = { inset: 'calc(5px * var(--folder-scale))', borderRadius: 'calc(3px * var(--folder-scale))' };
 
-const DocumentCard = ({ title, description }) => (
+const DocumentCard = ({ title, description }: { title?: string; description?: string }) => (
   <div className="box-border flex h-full flex-col" style={DOC_STYLE}>
     {title ? (
       <span
@@ -892,22 +892,22 @@ const Folder = ({
   theme = 'dark',
   className = '',
   style,
-  children
-}) => {
-  const rootRef = useRef(null);
-  const backRef = useRef(null);
-  const frontRef = useRef(null);
-  const groundRef = useRef(null);
-  const castRef = useRef(null);
-  const shadeRef = useRef(null);
-  const glassRef = useRef(null);
-  const itemRefs = useRef([]);
-  const measureRef = useRef(null);
-  const engineRef = useRef(null);
-  const rendererRef = useRef(null);
+  children,
+}: any) => {
+  const rootRef = useRef<any>(null);
+  const backRef = useRef<any>(null);
+  const frontRef = useRef<any>(null);
+  const groundRef = useRef<any>(null);
+  const castRef = useRef<any>(null);
+  const shadeRef = useRef<any>(null);
+  const glassRef = useRef<any>(null);
+  const itemRefs = useRef<any[]>([]);
+  const measureRef = useRef<any>(null);
+  const engineRef = useRef<any>(null);
+  const rendererRef = useRef<any>(null);
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [labelWidth, setLabelWidth] = useState(0);
-  const [outside, setOutside] = useState([]);
+  const [outside, setOutside] = useState<any[]>([]);
   const [gpu, setGpu] = useState(false);
   const isControlled = open !== undefined;
   const isOpen = isControlled ? Boolean(open) : internalOpen;
@@ -960,7 +960,7 @@ const Folder = ({
   const insideTop = rgbString(mixRgb(rgb, [0, 0, 0], 0.08));
   const insideBottom = rgbString(backTone);
 
-  const settingsRef = useRef(null);
+  const settingsRef: any = useRef<any>(null);
   settingsRef.current = {
     open: isOpen,
     layout,
@@ -996,7 +996,7 @@ const Folder = ({
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const spring = value => ({ value, velocity: 0 });
-    const state = {
+    const state: any = {
       raf: 0,
       last: 0,
       ready: false,

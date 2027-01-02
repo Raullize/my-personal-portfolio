@@ -1,5 +1,12 @@
+export interface PortfolioConfig {
+  openToWork: boolean;
+  githubUsername: string;
+  linkedinUrl: string;
+  contributionMonths: number;
+}
+
 // General portfolio settings.
-export const portfolioConfig = {
+export const portfolioConfig: PortfolioConfig = {
   // true: final section shows you're open to opportunities; false: contact info only.
   openToWork: false,
 

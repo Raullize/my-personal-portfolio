@@ -31,7 +31,7 @@
 
 ## Projects and CVs
 
-- Project data is defined in `src/components/Projects.jsx`, with title and
+- Project data is defined in `src/components/Projects.tsx`, with title and
   description keys resolved from i18n and images from `public/projects/`.
 - CV download buttons link directly to `public/cv-raul-pt-br.pdf` and
   `public/cv-raul-en.pdf`.
@@ -48,7 +48,7 @@
   and monthly aggregates with HTTP cache headers.
 - If both sources fail, the UI shows an error state with a link to the GitHub
   profile.
-- LinkedIn posts are curated in `src/config/linkedinPosts.js`.
+- LinkedIn posts are curated in `src/config/linkedinPosts.ts`.
 
 ## Interactive ideas (not implemented)
 

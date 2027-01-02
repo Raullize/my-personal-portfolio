@@ -1,15 +1,22 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
-const LanguageContext = createContext();
+export type Language = 'pt-BR' | 'en-US';
 
-export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState('pt-BR');
+interface LanguageContextValue {
+  language: Language;
+  toggleLanguage: () => void;
+}
+
+const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
+
+export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+  const [language, setLanguage] = useState<Language>('pt-BR');
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language');
-    if (savedLanguage) {
+    if (savedLanguage === 'pt-BR' || savedLanguage === 'en-US') {
       setLanguage(savedLanguage);
     }
   }, []);
@@ -29,7 +36,7 @@ export const LanguageProvider = ({ children }) => {
   );
 };
 
-export const useLanguage = () => {
+export const useLanguage = (): LanguageContextValue => {
   const context = useContext(LanguageContext);
   if (!context) {
     throw new Error('useLanguage must be used within a LanguageProvider');

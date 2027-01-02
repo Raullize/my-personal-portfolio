@@ -1,5 +1,6 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import { TECH_ICONS } from '@/lib/techIcons';
 
 const FADE_MASK = 'linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%)';
@@ -19,7 +20,7 @@ const TechPill = ({ item }) => {
     '--brand': brand,
     '--brand-border': hexToRgba(brand, 0.55),
     '--brand-bg': hexToRgba(brand, 0.1)
-  };
+  } as CSSProperties;
 
   return (
     <li

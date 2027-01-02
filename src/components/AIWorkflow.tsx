@@ -12,7 +12,15 @@ const Folder = dynamic(() => import('@/components/ui/Folder'), { ssr: false });
 
 const NOTE_FILES = ['AGENTS.md', 'skill', 'spec.md', 'plan.md', 'delivery.md', 'commit'];
 
-const FolderNote = ({ file, title, sub, stamp, accent }) => (
+interface FolderNoteProps {
+  file: string;
+  title: string;
+  sub: string;
+  stamp?: string;
+  accent?: boolean;
+}
+
+const FolderNote = ({ file, title, sub, stamp, accent }: FolderNoteProps) => (
   <div
     className="flex h-full w-full flex-col p-4"
     style={{ backgroundColor: accent ? '#dce8f4' : 'transparent' }}
@@ -78,7 +86,7 @@ const AIWorkflow = () => {
     return () => observer.disconnect();
   }, []);
 
-  const notes = [
+  const notes: FolderNoteProps[] = [
     {
       file: NOTE_FILES[0],
       title: t('aiNoteAgentsTitle'),

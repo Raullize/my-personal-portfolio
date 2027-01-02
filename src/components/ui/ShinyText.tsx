@@ -62,11 +62,11 @@ const ShinyText = ({
   disabled = false,
   className = '',
   style
-}) => {
-  const rootRef = useRef(null);
-  const glowRef = useRef(null);
-  const settingsRef = useRef(null);
-  const syncRef = useRef(null);
+}: any) => {
+  const rootRef = useRef<any>(null);
+  const glowRef = useRef<any>(null);
+  const settingsRef = useRef<any>(null);
+  const syncRef = useRef<any>(null);
   const content = children ?? text;
 
   settingsRef.current = {

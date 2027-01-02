@@ -7,7 +7,7 @@
   context live in the separate private career-notes repository, not here.
 - **No secrets in the client:** no API keys, tokens, database credentials or
   private environment variables are required. `.env*` files are gitignored.
-- **Server-side external fetches only:** `src/app/api/github-contributions/route.js`
+- **Server-side external fetches only:** `src/app/api/github-contributions/route.ts`
   fetches public GitHub endpoints from the server route; the browser does not
   call those endpoints directly.
 - **External links:** project, social and profile links open external pages with

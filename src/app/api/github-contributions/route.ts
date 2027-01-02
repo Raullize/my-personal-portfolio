@@ -4,20 +4,38 @@ export const dynamic = 'force-dynamic';
 
 const CACHE_SECONDS = 21600;
 
-const pad = value => String(value).padStart(2, '0');
+interface ContributionDay {
+  date: string;
+  count: number;
+  level: number;
+}
 
-const toIsoDate = date =>
+interface ContributionSnapshot {
+  username: string;
+  months: number;
+  startDate: string;
+  endDate: string;
+  total: number;
+  activeDays: number;
+  longestStreak: number;
+  bestMonth: { key: string | null; count: number };
+  days: ContributionDay[];
+}
+
+const pad = (value: number): string => String(value).padStart(2, '0');
+
+const toIsoDate = (date: Date): string =>
   `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
 
-const parseGitHubContributions = html => {
-  const tooltips = new Map(
+const parseGitHubContributions = (html: string): ContributionDay[] => {
+  const tooltips = new Map<string, string>(
     [...html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)].map(match => [
       match[1],
       match[2].trim()
     ])
   );
 
-  const days = [];
+  const days: ContributionDay[] = [];
 
   for (const match of html.matchAll(/<td\b[^>]*data-date="([^"]+)"[^>]*>/g)) {
     const tag = match[0];
@@ -39,7 +57,7 @@ const parseGitHubContributions = html => {
   return days;
 };
 
-const fetchFromGitHub = async username => {
+const fetchFromGitHub = async (username: string): Promise<ContributionDay[]> => {
   const response = await fetch(
     `https://github.com/users/${encodeURIComponent(username)}/contributions`,
     {
@@ -57,14 +75,16 @@ const fetchFromGitHub = async username => {
   return days;
 };
 
-const fetchFromFallback = async username => {
+const fetchFromFallback = async (username: string): Promise<ContributionDay[]> => {
   const response = await fetch(
     `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
     { next: { revalidate: CACHE_SECONDS } }
   );
 
   if (!response.ok) throw new Error(`Fallback contributions request failed: ${response.status}`);
-  const data = await response.json();
+  const data = (await response.json()) as {
+    contributions?: Array<{ date: string; count?: number | string; level?: number | string }>;
+  };
   const days = Array.isArray(data?.contributions) ? data.contributions : [];
   if (!days.length) throw new Error('Fallback contributions not found');
   return days.map(day => ({
@@ -74,7 +94,7 @@ const fetchFromFallback = async username => {
   }));
 };
 
-const buildRange = (availableDays, months) => {
+const buildRange = (availableDays: ContributionDay[], months: number): ContributionSnapshot => {
   const now = new Date();
   const todayIso = toIsoDate(now);
   const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, now.getUTCDate()));
@@ -83,7 +103,7 @@ const buildRange = (availableDays, months) => {
   start.setUTCDate(start.getUTCDate() - start.getUTCDay());
 
   const byDate = new Map(availableDays.map(day => [day.date, day]));
-  const days = [];
+  const days: ContributionDay[] = [];
   const cursor = new Date(start);
 
   while (toIsoDate(cursor) <= todayIso) {
@@ -101,7 +121,7 @@ const buildRange = (availableDays, months) => {
   let activeDays = 0;
   let longestStreak = 0;
   let currentStreak = 0;
-  const monthTotals = new Map();
+  const monthTotals = new Map<string, number>();
 
   days.forEach(day => {
     total += day.count;
@@ -131,13 +151,13 @@ const buildRange = (availableDays, months) => {
   };
 };
 
-export async function GET() {
+export async function GET(): Promise<Response> {
   const username = portfolioConfig.githubUsername;
   const rawMonths = Number(portfolioConfig.contributionMonths);
   const months = Number.isFinite(rawMonths) ? Math.min(12, Math.max(1, Math.round(rawMonths))) : 6;
 
   try {
-    let availableDays;
+    let availableDays: ContributionDay[];
     try {
       availableDays = await fetchFromGitHub(username);
     } catch {

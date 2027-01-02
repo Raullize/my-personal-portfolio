@@ -147,10 +147,10 @@ const StarBorder = ({
   textColor,
   borderColor,
   ...rest
-}) => {
-  const rootRef = useRef(null);
-  const canvasRef = useRef(null);
-  const wakeRef = useRef(null);
+}: any) => {
+  const rootRef = useRef<any>(null);
+  const canvasRef = useRef<any>(null);
+  const wakeRef = useRef<any>(null);
   const palette = THEMES[theme] ?? THEMES.dark;
   const light = color ?? palette.light;
   const settings = {

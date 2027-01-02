@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process'
 
-const commands = [['lint'], ['build']]
+const commands = [['lint'], ['typecheck'], ['build']]
 
 for (const args of commands) {
   console.log(`\n$ pnpm ${args.join(' ')}`)

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 
 const THEMES = {
   dark: {
@@ -33,7 +33,7 @@ const BACKGROUND_LAYER_STYLE = {
   pointerEvents: 'none',
   zIndex: -1,
   opacity: 0
-};
+} as CSSProperties;
 
 const BORDER_LAYER_STYLE = {
   position: 'absolute',
@@ -45,7 +45,7 @@ const BORDER_LAYER_STYLE = {
   WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)',
   WebkitMaskComposite: 'xor',
   mask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)'
-};
+} as CSSProperties;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -82,12 +82,12 @@ const SpotlightCard = ({
   grain = 0,
   theme = 'dark',
   ...rest
-}) => {
-  const rootRef = useRef(null);
-  const lightRef = useRef(null);
-  const grainRef = useRef(null);
-  const edgeRef = useRef(null);
-  const wakeRef = useRef(null);
+}: any) => {
+  const rootRef = useRef<any>(null);
+  const lightRef = useRef<any>(null);
+  const grainRef = useRef<any>(null);
+  const edgeRef = useRef<any>(null);
+  const wakeRef = useRef<any>(null);
   const palette = THEMES[theme] ?? THEMES.dark;
   const color = spotlightColor ?? palette.light;
   const form = SHAPES.includes(shape) ? shape : 'circle';
