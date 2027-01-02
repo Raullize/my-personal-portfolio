@@ -90,7 +90,7 @@ const Header = () => {
         <FadeIn direction="up" delay={1} duration={0.7}>
           <div className="mt-12">
             <a
-              href="#sobre"
+              href={`#${t('about').toLowerCase()}`}
               className="flex items-center justify-center w-12 h-12 rounded-full border border-gray-600 text-gray-400 hover:text-white hover:border-white transition-colors duration-300"
               aria-label={t('seeMore')}
             >

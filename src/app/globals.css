@@ -4,7 +4,7 @@
 
 @layer base {
   html, body {
-    @apply bg-black text-gray-100 scroll-smooth overflow-x-hidden;
+    @apply bg-black text-gray-100 overflow-x-hidden;
   }
   
   
