@@ -66,12 +66,12 @@ npx pnpm@10 lint
 
 ## CVs
 
-The CV sources are in `cv/`:
+The CVs are available as PDF files in `public/`:
 
-- `cv/pt.html` → `public/cv-raul-pt-br.pdf`
-- `cv/en.html` → `public/cv-raul-en.pdf`
+- `public/cv-raul-pt-br.pdf` — Portuguese CV
+- `public/cv-raul-en.pdf` — English CV
 
-See [`cv/README.md`](cv/README.md) for the command to regenerate the PDFs with Microsoft Edge.
+They are served directly by the site's CV download buttons.
 
 ## Project Structure
 
@@ -86,7 +86,6 @@ public/
   icons/          # Language flags and institution logos
   projects/       # Project covers and gallery screenshots
   cv-*.pdf        # Downloadable CVs
-cv/               # CV HTML sources
 ```
 
 `public/projects` has one cover per project plus extra screenshots used by the multi-image galleries (Armazém Girassol, MIRC and CareFlow).
