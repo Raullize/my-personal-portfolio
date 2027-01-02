@@ -50,16 +50,49 @@ Result: **pass**.
 ## Known gaps and risks
 
 - `tsconfig.json` currently uses `strict: false`. Enabling strict checks
-  produced 1,004 initial diagnostics concentrated in the imperative WebGL/canvas
-  components (`Folder`, `GradientASCII`, `ShinyText`, `StarBorder`,
-  `SpotlightCard`, `ClickSpark`); tightening is queued as
-  `typescript-strict-mode` in the backlog rather than risking behavior changes
-  in this migration.
-- Some internal WebGL/3D helper state in the heavy visual components uses
-  explicit `any`/`any[]` placeholders to preserve exact runtime behavior.
+  for the whole project still reports 69 diagnostics outside the visual
+  components; tightening the remaining modules is queued as
+  `typescript-strict-mode` in the backlog.
 - Manual browser verification is still recommended for the animated folder,
   project galleries, language toggle, hero scroll cue, back-to-top progress,
   CV downloads and GitHub contributions error/fallback state.
+
+## Post-commit follow-up: typed visual effect internals
+
+The typed React Bits registry variants (`reactbits.dev/r/<Component>-TS-TW.json`)
+show the pattern used for the internally typed versions: exported props
+interfaces and string-literal unions, local Settings/state/helper types, typed
+DOM/Canvas/WebGL refs and contexts, typed event handlers, and a generic `as`
+prop for `StarBorder`. Those patterns were applied to the six local effect
+components without replacing their older implementations or changing their
+runtime behavior:
+
+- `Folder.tsx`: geometry, matrix, WebGL program/target, renderer, scene, spring,
+  item/drag/engine state and engine interfaces; typed refs and pointer/keyboard
+  handlers.
+- `GradientASCII.tsx`: exported props/shape/click-effect types, WebGL
+  program/target/atlas helpers, point/trail/click arrays and pointer handlers.
+- `ShinyText.tsx`: exported props, settings/state types, color/gradient helpers
+  and pointer handlers.
+- `StarBorder.tsx`: exported theme/hover/props types with generic `as`, palette,
+  shape/segment/point/pulse/mote/settings types and canvas helpers.
+- `SpotlightCard.tsx`: exported shape/props types, palette/settings types,
+  focus/event types and CSS custom-property style typing for consumers.
+- `ClickSpark.tsx`: exported easing/props types, spark state type and typed
+  refs/events.
+
+Verification for this follow-up:
+
+- Explicit `any` occurrences in the six files: 0.
+- `@ts-nocheck` / `@ts-ignore` / `@ts-expect-error` in the six files: 0.
+- Targeted strict check (`pnpm exec tsc --noEmit --strict`, filtered to the six
+  files): 0 diagnostics. The full strict check still has 69 diagnostics in
+  other modules, tracked by `typescript-strict-mode`.
+- `pnpm exec tsc --noEmit --noImplicitAny`, filtered to the six files: 0
+  diagnostics (64 remain in other modules).
+- `pnpm verify` after the follow-up: passed (lint with the pre-existing
+  `Folder.tsx` `<img>` warning, typecheck with zero errors, production build
+  successful).
 
 ## What the human should manually verify
 

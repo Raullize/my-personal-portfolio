@@ -1,8 +1,49 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
 
-const THEMES = {
+export type SpotlightShape = 'circle' | 'beam';
+
+export type SpotlightCardProps = Omit<HTMLAttributes<HTMLDivElement>, 'style'> & {
+  style?: CSSProperties & Record<`--${string}`, string | number>;
+  spotlightColor?: string;
+  intensity?: number;
+  spotlightSize?: number;
+  softness?: number;
+  shape?: SpotlightShape;
+  borderGlow?: number;
+  proximity?: number;
+  smoothing?: number;
+  ambient?: boolean;
+  flare?: boolean;
+  grain?: number;
+  theme?: 'dark' | 'light';
+};
+
+type Palette = {
+  surface: string;
+  border: string;
+  shadow: string;
+  light: string;
+  fill: number;
+  edge: number;
+};
+
+type Settings = {
+  shape: SpotlightShape;
+  fill: string;
+  edge: string;
+  size: number;
+  intensity: number;
+  borderGlow: number;
+  proximity: number;
+  smoothing: number;
+  ambient: boolean;
+  flare: boolean;
+  grain: number;
+};
+
+const THEMES: Record<'dark' | 'light', Palette> = {
   dark: {
     surface: '#111111',
     border: 'rgba(255, 255, 255, 0.08)',
@@ -21,7 +62,7 @@ const THEMES = {
   }
 };
 
-const SHAPES = ['circle', 'beam'];
+const SHAPES: SpotlightShape[] = ['circle', 'beam'];
 
 const NOISE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
@@ -47,12 +88,12 @@ const BORDER_LAYER_STYLE = {
   mask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)'
 } as CSSProperties;
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-const falloff = (color, softness) => {
+const falloff = (color: string, softness: number) => {
   const soft = clamp(softness, 0, 1);
   const core = (1 - soft) ** 1.5 * 0.85;
-  const stop = (alpha, at) =>
+  const stop = (alpha: number, at: number) =>
     `color-mix(in srgb, ${color} ${(alpha * 100).toFixed(2)}%, transparent) ${(at * 100).toFixed(2)}%`;
   const list = [stop(1, 0)];
   for (let i = 0; i <= 14; i++) {
@@ -82,16 +123,16 @@ const SpotlightCard = ({
   grain = 0,
   theme = 'dark',
   ...rest
-}: any) => {
-  const rootRef = useRef<any>(null);
-  const lightRef = useRef<any>(null);
-  const grainRef = useRef<any>(null);
-  const edgeRef = useRef<any>(null);
-  const wakeRef = useRef<any>(null);
+}: SpotlightCardProps) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const lightRef = useRef<HTMLSpanElement>(null);
+  const grainRef = useRef<HTMLSpanElement>(null);
+  const edgeRef = useRef<HTMLSpanElement>(null);
+  const wakeRef = useRef<(() => void) | null>(null);
   const palette = THEMES[theme] ?? THEMES.dark;
   const color = spotlightColor ?? palette.light;
-  const form = SHAPES.includes(shape) ? shape : 'circle';
-  const settings = {
+  const form: SpotlightShape = SHAPES.includes(shape) ? shape : 'circle';
+  const settings: Settings = {
     shape: form,
     fill: falloff(color, softness),
     edge: falloff(color, 1),
@@ -122,12 +163,12 @@ const SpotlightCard = ({
     const state = { x: 0, y: 0, presence: 0, flare: 0, time: Math.random() * 60, pressed: false, visible: true };
     const pointer = { x: 0, y: 0, active: false };
     const drawn = { light: '', edge: '', noise: '' };
-    let focus = null;
+    let focus: Element | null = null;
     let raf = 0;
     let last = 0;
     let alive = true;
 
-    const gradient = (s, size, x, y, stops) => {
+    const gradient = (s: Settings, size: number, x: number, y: number, stops: string) => {
       if (s.shape === 'beam') {
         const reach = Math.max(size * 0.6, y + size * 0.55);
         return `radial-gradient(${(size * 0.55).toFixed(1)}px ${reach.toFixed(1)}px at ${x.toFixed(1)}px 0px, ${stops})`;
@@ -135,7 +176,7 @@ const SpotlightCard = ({
       return `radial-gradient(circle ${size.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px, ${stops})`;
     };
 
-    const paint = s => {
+    const paint = (s: Settings) => {
       const size = s.size * (1 + 0.2 * state.flare);
       const boost = 1 + 0.7 * state.flare;
       const fill = gradient(s, size, state.x, state.y, s.fill);
@@ -159,7 +200,7 @@ const SpotlightCard = ({
       noise.style.opacity = String(state.presence * s.grain);
     };
 
-    const tick = now => {
+    const tick = (now: number) => {
       raf = 0;
       if (!alive) return;
       const s = settingsRef.current;
@@ -214,37 +255,37 @@ const SpotlightCard = ({
     };
     wakeRef.current = wake;
 
-    const onMove = event => {
+    const onMove = (event: PointerEvent) => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
-      if (state.presence > 0 || settingsRef.current.proximity > 0 || root.contains(event.target)) wake();
+      if (state.presence > 0 || settingsRef.current.proximity > 0 || root.contains(event.target as Node | null)) wake();
     };
-    const onOut = event => {
+    const onOut = (event: PointerEvent) => {
       if (event.relatedTarget) return;
       pointer.active = false;
       wake();
     };
-    const onDown = event => {
+    const onDown = (event: PointerEvent) => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
       state.pressed = true;
       wake();
     };
-    const onUp = event => {
+    const onUp = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') pointer.active = false;
       if (!state.pressed && event.pointerType === 'mouse') return;
       state.pressed = false;
       wake();
     };
-    const onFocusIn = event => {
+    const onFocusIn = (event: FocusEvent) => {
       if (!(event.target instanceof Element) || !event.target.matches(':focus-visible')) return;
       focus = event.target;
       wake();
     };
-    const onFocusOut = event => {
-      if (root.contains(event.relatedTarget)) return;
+    const onFocusOut = (event: FocusEvent) => {
+      if (root.contains(event.relatedTarget as Node | null)) return;
       focus = null;
       wake();
     };
@@ -299,7 +340,7 @@ const SpotlightCard = ({
         backgroundColor: 'var(--spotlight-card-surface)',
         boxShadow: 'var(--spotlight-card-shadow)',
         ...style
-      }}
+      } as CSSProperties}
       {...rest}
     >
       <span ref={lightRef} aria-hidden="true" style={BACKGROUND_LAYER_STYLE} />
