@@ -10,7 +10,7 @@ import GradientText from '@/components/ui/GradientText';
 
 const Folder = dynamic(() => import('@/components/ui/Folder'), { ssr: false });
 
-const NOTE_FILES = ['AGENTS.md', 'skill', 'plan.md', 'diff', 'review'];
+const NOTE_FILES = ['AGENTS.md', 'skill', 'spec.md', 'plan.md', 'delivery.md', 'commit'];
 
 const FolderNote = ({ file, title, sub, stamp, accent }) => (
   <div
@@ -91,18 +91,23 @@ const AIWorkflow = () => {
     },
     {
       file: NOTE_FILES[2],
+      title: t('aiNoteSpecTitle'),
+      sub: t('aiNoteSpecSub')
+    },
+    {
+      file: NOTE_FILES[3],
       title: t('aiNotePlanTitle'),
       sub: t('aiNotePlanSub')
     },
     {
-      file: NOTE_FILES[3],
-      title: t('aiNoteDiffTitle'),
-      sub: t('aiNoteDiffSub')
+      file: NOTE_FILES[4],
+      title: t('aiNoteDeliveryTitle'),
+      sub: t('aiNoteDeliverySub')
     },
     {
-      file: NOTE_FILES[4],
-      title: t('aiNoteReviewTitle'),
-      sub: t('aiNoteReviewSub'),
+      file: NOTE_FILES[5],
+      title: t('aiNoteCommitTitle'),
+      sub: t('aiNoteCommitSub'),
       stamp: t('aiNoteReviewStamp'),
       accent: true
     }
