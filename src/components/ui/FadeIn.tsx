@@ -15,7 +15,7 @@ const FadeIn = ({
   forceVisible = false
 }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once, threshold });
+  const isInView = useInView(ref, { once, amount: threshold });
   const [shouldRender, setShouldRender] = useState(forceVisible);
   
   useEffect(() => {

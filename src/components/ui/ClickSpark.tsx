@@ -1,6 +1,26 @@
 "use client"
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+
+export type ClickSparkEasing = "linear" | "ease-in" | "ease-out" | "ease-in-out";
+
+export interface ClickSparkProps {
+    sparkColor?: string;
+    sparkSize?: number;
+    sparkRadius?: number;
+    sparkCount?: number;
+    duration?: number;
+    easing?: ClickSparkEasing;
+    extraScale?: number;
+    children?: ReactNode;
+}
+
+interface Spark {
+    x: number;
+    y: number;
+    angle: number;
+    startTime: number;
+}
 
 const ClickSpark = ({
     sparkColor = "#fff",
@@ -11,10 +31,10 @@ const ClickSpark = ({
     easing = "ease-out",
     extraScale = 1.0,
     children
-}) => {
-    const canvasRef = useRef(null);
-    const sparksRef = useRef([]);
-  const startTimeRef = useRef(null);
+}: ClickSparkProps) => {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const sparksRef = useRef<Spark[]>([]);
+  const startTimeRef = useRef<number | null>(null);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -23,7 +43,7 @@ const ClickSpark = ({
         const parent = canvas.parentElement;
         if (!parent) return;
 
-        let resizeTimeout;
+        let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
 
         const resizeCanvas = () => {
             const { width, height } = parent.getBoundingClientRect();
@@ -54,7 +74,7 @@ const ClickSpark = ({
 
 
     const easeFunc = useCallback(
-        (t) => {
+        (t: number) => {
             switch (easing) {
                 case "linear":
                     return t;
@@ -75,9 +95,9 @@ const ClickSpark = ({
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        let animationId;
+        let animationId = 0;
 
-        const draw = (timestamp) => {
+        const draw = (timestamp: number) => {
             if (!startTimeRef.current) {
                 startTimeRef.current = timestamp;
             }
@@ -123,7 +143,7 @@ const ClickSpark = ({
         };
     }, [sparkColor, sparkSize, sparkRadius, sparkCount, duration, easeFunc, extraScale]);
 
-    const handleClick = (e) => {
+    const handleClick = (e: ReactMouseEvent<HTMLDivElement>) => {
         const canvas = canvasRef.current;
         if (!canvas) return;
         const rect = canvas.getBoundingClientRect();

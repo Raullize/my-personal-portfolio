@@ -24,6 +24,7 @@ Personal portfolio of **Raul Lize**, Software Engineer. The site presents profes
 ## Technologies
 
 - Next.js 15 (App Router)
+- TypeScript 6
 - React 19
 - Tailwind CSS 3
 - Framer Motion
@@ -58,6 +59,12 @@ npx pnpm@10 build
 npx pnpm@10 start
 ```
 
+### Type checking
+
+```bash
+npx pnpm@10 typecheck
+```
+
 ### Linting
 
 ```bash
@@ -70,7 +77,7 @@ npx pnpm@10 lint
 npx pnpm@10 verify
 ```
 
-Runs `pnpm lint` and `pnpm build` through `scripts/verify.mjs`.
+Runs `pnpm lint`, `pnpm typecheck` and `pnpm build` through `scripts/verify.mjs`.
 
 ## Workflow documentation
 
@@ -106,7 +113,7 @@ public/
 docs/             # Product, technical and feature workflow documentation
 scripts/          # Reproducible local verification commands
 .agents/          # Rules, prompts and skills for AI-assisted delivery
-jsconfig.json     # JavaScript path aliases and editor resolution
+tsconfig.json     # TypeScript compiler options and path aliases
 AGENTS.md         # Entry point for AI assistants
 ```
 
@@ -114,14 +121,14 @@ AGENTS.md         # Entry point for AI assistants
 
 ## Configuration
 
-General settings are in `src/config/portfolio.js`:
+General settings are in `src/config/portfolio.ts`:
 
 - `openToWork`: when `true`, the final contact section states you're open to new opportunities; when `false`, it shows the contact options only.
 - `githubUsername`: GitHub user displayed in the "Building in public" contributions section.
 - `linkedinUrl`: LinkedIn profile linked from the "Building in public" section.
 - `contributionMonths`: number of months (1–12) shown in the contributions graph.
 
-The contributions data is fetched server-side from GitHub's public contributions page, with a cached fallback, by `src/app/api/github-contributions/route.js`. LinkedIn posts shown in that section are curated in `src/config/linkedinPosts.js`.
+The contributions data is fetched server-side from GitHub's public contributions page, with a cached fallback, by `src/app/api/github-contributions/route.ts`. LinkedIn posts shown in that section are curated in `src/config/linkedinPosts.ts`.
 
 ## Author
 

@@ -22,7 +22,30 @@ const MONTHS_SHORT = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 };
 
-const formatDate = (date, locale) =>
+interface ContributionDay {
+  date: string;
+  count: number;
+  level: number;
+}
+
+interface ContributionsData {
+  username: string;
+  months: number;
+  startDate: string;
+  endDate: string;
+  total: number;
+  activeDays: number;
+  longestStreak: number;
+  bestMonth: { key: string | null; count: number };
+  days: ContributionDay[];
+}
+
+type ContributionsState =
+  | { status: 'loading'; data: null }
+  | { status: 'ready'; data: ContributionsData }
+  | { status: 'error'; data: null };
+
+const formatDate = (date: string, locale: string) =>
   new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'long',
@@ -30,7 +53,7 @@ const formatDate = (date, locale) =>
     timeZone: 'UTC'
   }).format(new Date(`${date}T12:00:00Z`));
 
-const LoadingState = ({ label }) => (
+const LoadingState = ({ label }: { label: string }) => (
   <div aria-busy="true" aria-live="polite" className="animate-pulse">
     <span className="sr-only">{label}</span>
     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -63,14 +86,14 @@ const LoadingState = ({ label }) => (
 
 const GitHubContributions = () => {
   const { t, language } = useTranslation();
-  const [state, setState] = useState({ status: 'loading', data: null });
-  const [hovered, setHovered] = useState(null);
+  const [state, setState] = useState<ContributionsState>({ status: 'loading', data: null });
+  const [hovered, setHovered] = useState<ContributionDay | null>(null);
 
   const locale = language === 'en-US' ? 'en-US' : 'pt-BR';
-  const langKey = language === 'en-US' ? 'en' : 'pt';
+  const langKey: 'pt' | 'en' = language === 'en-US' ? 'en' : 'pt';
   const months = Number(portfolioConfig.contributionMonths) || 12;
-  const withMonths = key => t(key).replace('{months}', String(months));
-  const formatNumber = value => new Intl.NumberFormat(locale).format(value);
+  const withMonths = (key: string) => t(key).replace('{months}', String(months));
+  const formatNumber = (value: number) => new Intl.NumberFormat(locale).format(value);
 
   useEffect(() => {
     let cancelled = false;
@@ -96,7 +119,7 @@ const GitHubContributions = () => {
 
   const weeks = useMemo(() => {
     const days = data?.days ?? [];
-    const result = [];
+    const result: ContributionDay[][] = [];
     for (let index = 0; index < days.length; index += 7) {
       result.push(days.slice(index, index + 7));
     }
@@ -115,7 +138,7 @@ const GitHubContributions = () => {
 
     const end = new Date(`${data.endDate}T12:00:00Z`);
     const shortMonths = MONTHS_SHORT[langKey];
-    const result = [];
+    const result: Array<{ key: string; label: string; fullLabel: string; count: number }> = [];
 
     for (let offset = 11; offset >= 0; offset -= 1) {
       const date = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - offset, 1));
@@ -135,9 +158,9 @@ const GitHubContributions = () => {
     return result;
   }, [data, langKey, locale]);
 
-  const maxMonthly = Math.max(1, ...monthly.map(month => month.count));
+  const maxMonthly = Math.max(1, ...monthly.map((month: { count: number }) => month.count));
 
-  const describeDay = day => {
+  const describeDay = (day: ContributionDay) => {
     const date = formatDate(day.date, locale);
     if (day.count === 0) return t('contributionsDayZero').replace('{date}', date);
     if (day.count === 1) return t('contributionsDayOne').replace('{date}', date);
@@ -386,13 +409,11 @@ const GitHubContributions = () => {
 
                   <div className="flex flex-1 flex-col gap-3">
                     {linkedinPosts.map(post => {
-                      const tag = post.tag?.[langKey] ?? post.tag?.pt ?? post.tag;
-                      const date = post.date?.[langKey] ?? post.date?.pt ?? post.date;
-                      const title = post.title?.[langKey] ?? post.title?.pt ?? post.title;
-                      const excerpt = post.excerpt?.[langKey] ?? post.excerpt?.pt ?? post.excerpt;
-                      const attribution = post.attribution
-                        ? post.attribution[langKey] ?? post.attribution.pt
-                        : null;
+                      const tag = post.tag[langKey];
+                      const date = post.date[langKey];
+                      const title = post.title[langKey];
+                      const excerpt = post.excerpt[langKey];
+                      const attribution = post.attribution ? post.attribution[langKey] : null;
 
                       return (
                         <a

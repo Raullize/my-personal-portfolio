@@ -15,6 +15,7 @@ const BINARY_CHARACTERS = ' 01';
 const Header = () => {
   const { t } = useTranslation();
 
+
   return (
     <header className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 py-12 bg-gradient-to-b from-black to-gray-900 overflow-hidden">
       <div className="absolute inset-0 z-0">

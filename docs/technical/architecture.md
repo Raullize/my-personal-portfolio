@@ -2,17 +2,17 @@
 
 ## Overview
 
-Personal Portfolio is a Next.js 15 App Router application written in JavaScript
-(JSX) and rendered mostly on the client. `src/app/page.jsx` composes the page
+Personal Portfolio is a Next.js 15 App Router application written in TypeScript
+(TSX) and rendered mostly on the client. `src/app/page.tsx` composes the page
 sections in order, while shared UI effects and visual components live under
 `src/components/ui/`. A single server route provides cached public GitHub
 contribution data.
 
 ```text
-src/app/layout.jsx
+src/app/layout.tsx
   └─ LanguageProvider
        └─ ClientRootWrapper (loading screen, click sparks, reduced motion)
-            └─ src/app/page.jsx
+            └─ src/app/page.tsx
                  ├─ SmoothScroll + ScrollToTop
                  ├─ Header (hero, language toggle, scroll cue)
                  ├─ About (profile + tech logo loops)
@@ -31,26 +31,28 @@ src/app/layout.jsx
 |---|---|
 | Runtime | Node.js 20+, pnpm 10 |
 | Framework | Next.js 15 (App Router, 15.3.8) |
-| UI | React 19, JavaScript/JSX |
+| UI | React 19, TypeScript/TSX |
 | Styling | Tailwind CSS 3, `src/app/globals.css` |
 | Animation | Framer Motion 12, custom canvas/WebGL components |
 | Icons | Lucide React |
 | i18n | Custom `LanguageProvider` + `useTranslation()` with `src/i18n/pt.json` and `en.json` |
 | Data | No database; static config + one server route for public GitHub data |
-| Path aliases | `jsconfig.json` with `@/*` -> `./src/*` |
+| Path aliases | `tsconfig.json` with `@/*` -> `./src/*` |
+| Type checking | TypeScript 6 (`pnpm typecheck`) |
 
-`jsconfig.json` includes `jsx: preserve`, `moduleResolution: bundler`,
-`allowJs`, `checkJs: false`, `resolveJsonModule` and excludes `node_modules` and
-`.next` so the editor resolves imports without scanning build folders.
+`tsconfig.json` uses Next.js-compatible options (`jsx: preserve`,
+`moduleResolution: bundler`, `resolveJsonModule`, `noEmit` and the Next plugin)
+and excludes `node_modules`. The first migration uses `strict: false` with
+typed public APIs and core modules; tightening strict mode is a follow-up.
 
 ## Content and configuration
 
-- `src/config/portfolio.js`: `openToWork`, `githubUsername`, `linkedinUrl` and
+- `src/config/portfolio.ts`: `openToWork`, `githubUsername`, `linkedinUrl` and
   `contributionMonths`.
-- `src/config/linkedinPosts.js`: curated LinkedIn posts shown in the activity
+- `src/config/linkedinPosts.ts`: curated LinkedIn posts shown in the activity
   section.
 - `src/i18n/pt.json` and `src/i18n/en.json`: all UI copy.
-- `src/components/Projects.jsx`: project card metadata, links and image lists.
+- `src/components/Projects.tsx`: project card metadata, links and image lists.
 - `public/`: favicon, icons, project images and downloadable CV PDFs.
 - `docs/ideias-portfolio-interativo.md`: future interaction ideas, not
   implemented.
@@ -63,7 +65,7 @@ src/app/layout.jsx
 
 ## API route
 
-`src/app/api/github-contributions/route.js` is dynamic (`force-dynamic`). It:
+`src/app/api/github-contributions/route.ts` is dynamic (`force-dynamic`). It:
 
 1. fetches the public GitHub contributions HTML page for
    `portfolioConfig.githubUsername` with 6-hour revalidation;

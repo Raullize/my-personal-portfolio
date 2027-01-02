@@ -1,8 +1,101 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
-const THEMES = {
+export type StarBorderTheme = 'dark' | 'light';
+
+export type StarBorderHover = 'lap' | 'brighten' | 'reveal' | 'none';
+
+type StarBorderOwnProps = {
+  children?: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+  color?: string;
+  trailColor?: string;
+  duration?: number;
+  thickness?: number;
+  radius?: number;
+  trailLength?: number;
+  stars?: number;
+  glow?: number;
+  sparkle?: boolean;
+  direction?: 'clockwise' | 'counterclockwise';
+  hover?: StarBorderHover;
+  clickPulse?: boolean;
+  theme?: StarBorderTheme;
+  backgroundColor?: string;
+  textColor?: string;
+  borderColor?: string;
+};
+
+export type StarBorderProps<T extends React.ElementType = 'button'> = StarBorderOwnProps & {
+  as?: T;
+} & Omit<React.ComponentPropsWithoutRef<T>, keyof StarBorderOwnProps | 'as'>;
+
+type Palette = {
+  surface: string;
+  text: string;
+  track: string;
+  light: string;
+};
+
+type Rgb = [number, number, number];
+
+type Segment = {
+  length: number;
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+  angle: number | null;
+};
+
+type Shape = {
+  r: number;
+  segments: Segment[];
+  total: number;
+};
+
+type Point = {
+  x: number;
+  y: number;
+  nx: number;
+  ny: number;
+};
+
+type Pulse = {
+  origin: number;
+  age: number;
+};
+
+type Mote = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+  life: number;
+  size: number;
+  seed: number;
+};
+
+type Settings = {
+  light: boolean;
+  color: string;
+  trailColor: string;
+  duration: number;
+  thickness: number;
+  radius: number;
+  trailLength: number;
+  stars: number;
+  glow: number;
+  sparkle: boolean;
+  direction: number;
+  hover: StarBorderHover;
+  clickPulse: boolean;
+};
+
+const THEMES: Record<StarBorderTheme, Palette> = {
   dark: {
     surface: '#0c0c0f',
     text: '#fafafa',
@@ -17,22 +110,26 @@ const THEMES = {
   }
 };
 
-const HOVERS = ['lap', 'brighten', 'reveal', 'none'];
+const HOVERS: StarBorderHover[] = ['lap', 'brighten', 'reveal', 'none'];
 const BLEED = 48;
 const LAP = 0.9;
 const TAU = Math.PI * 2;
-const WHITE = [255, 255, 255];
+const WHITE: Rgb = [255, 255, 255];
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const wrap = (value, total) => ((value % total) + total) % total;
-const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2);
-const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-const rgba = (rgb, alpha) =>
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+const wrap = (value: number, total: number) => ((value % total) + total) % total;
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2);
+const mix = (a: Rgb, b: Rgb, t: number): Rgb => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t,
+  a[2] + (b[2] - a[2]) * t
+];
+const rgba = (rgb: Rgb, alpha: number) =>
   `rgba(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])}, ${clamp(alpha, 0, 1).toFixed(3)})`;
 
-let colorContext = null;
+let colorContext: CanvasRenderingContext2D | null = null;
 
-const toRgb = color => {
+const toRgb = (color: string): Rgb => {
   colorContext = colorContext ?? document.createElement('canvas').getContext('2d');
   if (!colorContext) return WHITE;
   colorContext.fillStyle = '#000000';
@@ -46,12 +143,12 @@ const toRgb = color => {
   return [parts[0], parts[1], parts[2]];
 };
 
-const outline = (width, height, radius) => {
+const outline = (width: number, height: number, radius: number): Shape => {
   const r = Math.max(0, Math.min(radius, width / 2, height / 2));
   const arc = (Math.PI * r) / 2;
   const across = Math.max(0, width - 2 * r);
   const down = Math.max(0, height - 2 * r);
-  const segments = [
+  const segments: Segment[] = [
     { length: across, x: r, y: 0, dx: 1, dy: 0, angle: null },
     { length: arc, x: width - r, y: r, dx: 0, dy: 0, angle: -Math.PI / 2 },
     { length: down, x: width, y: r, dx: 0, dy: 1, angle: null },
@@ -71,7 +168,7 @@ const outline = (width, height, radius) => {
   };
 };
 
-const pointAt = (shape, distance, point) => {
+const pointAt = (shape: Shape, distance: number, point: Point) => {
   let s = wrap(distance, shape.total);
   for (const segment of shape.segments) {
     if (segment.length > 0 && s <= segment.length) {
@@ -94,7 +191,7 @@ const pointAt = (shape, distance, point) => {
   return point;
 };
 
-const project = (shape, px, py) => {
+const project = (shape: Shape, px: number, py: number) => {
   let best = Infinity;
   let found = 0;
   let offset = 0;
@@ -125,8 +222,8 @@ const project = (shape, px, py) => {
   return found;
 };
 
-const StarBorder = ({
-  as: Component = 'button',
+const StarBorder = <T extends React.ElementType = 'button'>({
+  as,
   children,
   className = '',
   style,
@@ -147,13 +244,15 @@ const StarBorder = ({
   textColor,
   borderColor,
   ...rest
-}) => {
-  const rootRef = useRef(null);
-  const canvasRef = useRef(null);
-  const wakeRef = useRef(null);
+}: StarBorderProps<T>) => {
+  const tag = as || 'button';
+  const Component = tag as unknown as React.FC<Record<string, unknown>>;
+  const rootRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wakeRef = useRef<(() => void) | null>(null);
   const palette = THEMES[theme] ?? THEMES.dark;
   const light = color ?? palette.light;
-  const settings = {
+  const settings: Settings = {
     light: theme === 'light',
     color: light,
     trailColor: trailColor ?? light,
@@ -178,7 +277,7 @@ const StarBorder = ({
     if (!root || !canvas || !ctx) return undefined;
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const point = { x: 0, y: 0, nx: 0, ny: -1 };
+    const point: Point = { x: 0, y: 0, nx: 0, ny: -1 };
     const state = {
       width: 0,
       height: 0,
@@ -198,8 +297,8 @@ const StarBorder = ({
       pointerY: 0,
       visible: true
     };
-    const pulses = [];
-    const dust = [];
+    const pulses: Pulse[] = [];
+    const dust: Mote[] = [];
     const colors = { key: '', head: WHITE, tail: WHITE };
     let raf = 0;
     let last = performance.now();
@@ -219,21 +318,28 @@ const StarBorder = ({
       wake();
     };
 
-    const local = event => {
+    const local = (event: PointerEvent): [number, number] => {
       const rect = root.getBoundingClientRect();
       const scaleX = rect.width ? state.width / rect.width : 1;
       const scaleY = rect.height ? state.height / rect.height : 1;
       return [(event.clientX - rect.left) * scaleX, (event.clientY - rect.top) * scaleY];
     };
 
-    const shapeFor = s =>
+    const shapeFor = (s: Settings): Shape =>
       outline(
         Math.max(1, state.width - s.thickness),
         Math.max(1, state.height - s.thickness),
         s.radius - s.thickness / 2
       );
 
-    const stroke = (x1, y1, x2, y2, width, style) => {
+    const stroke = (
+      x1: number,
+      y1: number,
+      x2: number,
+      y2: number,
+      width: number,
+      style: string | CanvasGradient | CanvasPattern
+    ) => {
       ctx.lineWidth = width;
       ctx.strokeStyle = style;
       ctx.beginPath();
@@ -242,7 +348,15 @@ const StarBorder = ({
       ctx.stroke();
     };
 
-    const drawTrail = (s, shape, head, length, sign, intensity, tip = true) => {
+    const drawTrail = (
+      s: Settings,
+      shape: Shape,
+      head: number,
+      length: number,
+      sign: number,
+      intensity: number,
+      tip = true
+    ) => {
       if (length < 0.5 || intensity <= 0) return;
       const steps = clamp(Math.ceil(length / 2), 2, 90);
       pointAt(shape, head, point);
@@ -262,7 +376,7 @@ const StarBorder = ({
       }
     };
 
-    const drawHead = (s, x, y, intensity, twinkle) => {
+    const drawHead = (s: Settings, x: number, y: number, intensity: number, twinkle: number) => {
       if (intensity <= 0) return;
       const tone = colors.head;
       const reach = (12 + 40 * s.glow) * (s.light ? 0.6 : 1);
@@ -301,7 +415,7 @@ const StarBorder = ({
       stroke(x, y - spike, x, y + spike, s.light ? 0.75 : 1, vertical);
     };
 
-    const spawnDust = (x, y, nx, ny, speed) => {
+    const spawnDust = (x: number, y: number, nx: number, ny: number, speed: number) => {
       if (dust.length > 48) return;
       const push = 3 + Math.random() * 10;
       const drift = (Math.random() - 0.5) * 8;
@@ -317,7 +431,7 @@ const StarBorder = ({
       });
     };
 
-    const draw = (base, shape) => {
+    const draw = (base: Settings, shape: Shape) => {
       const s = state.boost > 0.001 ? { ...base, glow: Math.min(1.5, base.glow + 0.4 * state.boost) } : base;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -392,7 +506,7 @@ const StarBorder = ({
       });
     };
 
-    const frame = now => {
+    const frame = (now: number) => {
       raf = 0;
       if (resizePending) {
         resizePending = false;
@@ -477,7 +591,7 @@ const StarBorder = ({
     };
     wakeRef.current = wake;
 
-    const onEnter = event => {
+    const onEnter = (event: PointerEvent) => {
       const s = settingsRef.current;
       [state.pointerX, state.pointerY] = local(event);
       state.hovered = true;
@@ -492,20 +606,20 @@ const StarBorder = ({
       state.hovered = false;
       wake();
     };
-    const pulse = origin => {
+    const pulse = (origin: number) => {
       if (!settingsRef.current.clickPulse) return;
       pulses.push({ origin, age: 0 });
       if (pulses.length > 4) pulses.shift();
       state.flash = 1;
       wake();
     };
-    const onDown = event => {
+    const onDown = (event: PointerEvent) => {
       if (event.button !== 0 && event.pointerType === 'mouse') return;
       const s = settingsRef.current;
       const [x, y] = local(event);
       pulse(project(shapeFor(s), x - s.thickness / 2, y - s.thickness / 2));
     };
-    const onClick = event => {
+    const onClick = (event: MouseEvent) => {
       if (event.detail === 0) pulse(state.phase);
     };
     const onFocus = () => {
@@ -576,8 +690,8 @@ const StarBorder = ({
         WebkitTapHighlightColor: 'transparent',
         outlineColor: 'var(--star-border-track)',
         ...style
-      }}
-      {...(Component === 'button' && rest.type === undefined ? { type: 'button' } : null)}
+      } as React.CSSProperties}
+      {...(tag === 'button' && (rest as { type?: string }).type === undefined ? { type: 'button' } : null)}
       {...rest}
     >
       <span
