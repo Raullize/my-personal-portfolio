@@ -1,9 +1,9 @@
 "use client"
 
 import { motion } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
-const styles = {
+const styles: Record<string, CSSProperties> = {
     wrapper: {
         display: 'inline-block',
         whiteSpace: 'pre-wrap',

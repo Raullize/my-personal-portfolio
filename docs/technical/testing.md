@@ -9,9 +9,10 @@ The repository's source of truth for commands is `package.json` and `scripts/`:
 | `pnpm install` | Install dependencies from `pnpm-lock.yaml` |
 | `pnpm dev` | Start Next.js dev server at `http://localhost:3000` |
 | `pnpm lint` | Run Next.js ESLint rules |
+| `pnpm typecheck` | Run TypeScript with `tsc --noEmit` |
 | `pnpm build` | Create the production build |
 | `pnpm start` | Serve the production build |
-| `pnpm verify` | Run lint and build through `scripts/verify.mjs` |
+| `pnpm verify` | Run lint, typecheck and build through `scripts/verify.mjs` |
 
 The README examples use `npx pnpm@10 <command>` for environments where pnpm is
 not on PATH; once pnpm is available, the commands above are equivalent.
@@ -19,8 +20,8 @@ not on PATH; once pnpm is available, the commands above are equivalent.
 ## Current automated coverage
 
 - ESLint via `pnpm lint`.
-- Production compilation and route generation via `pnpm build` (includes
-  Next.js lint/type checks for the project setup).
+- TypeScript checking via `pnpm typecheck`.
+- Production compilation and route generation via `pnpm build`.
 - No unit, component or end-to-end test runner is configured yet.
 
 ## Manual validation checklist

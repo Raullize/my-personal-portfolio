@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import type { Metadata, Viewport } from "next";
 import { Inter, Poppins, JetBrains_Mono } from "next/font/google";
 import ClientRootWrapper from "@/components/ui/ClientRootWrapper";
 import "./globals.css";
@@ -22,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Raul Lize Teixeira | Software Engineer",
   description: "Portfólio profissional de Raul Lize Teixeira, Engenheiro de Software na Finnet e tecnólogo em Sistemas para Internet.",
   icons: {
@@ -34,11 +36,11 @@ export const metadata = {
   }
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   themeColor: "#050816"
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" className="dark">
       <body

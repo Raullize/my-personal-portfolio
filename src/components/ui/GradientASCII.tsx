@@ -1,6 +1,87 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
+
+export type GradientASCIIShape = 'horizon' | 'pinch' | 'rise' | 'eclipse';
+
+export type GradientASCIIClickEffect = 'wave' | 'burst' | 'none';
+
+export interface GradientASCIIProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {
+  colors?: string[];
+  shape?: GradientASCIIShape;
+  characters?: string;
+  cellSize?: number;
+  density?: number;
+  glyphOpacity?: number;
+  glow?: number;
+  depthOfField?: number;
+  flicker?: number;
+  softness?: number;
+  scale?: number;
+  flow?: number;
+  speed?: number;
+  gradientOpacity?: number;
+  grain?: number;
+  variation?: number;
+  mouseInteraction?: boolean;
+  scrambleRadius?: number;
+  clickEffect?: GradientASCIIClickEffect;
+  intro?: boolean;
+  lightMode?: boolean;
+  fontFamily?: string;
+  dpr?: number;
+  style?: CSSProperties;
+}
+
+type Settings = {
+  colors: string[];
+  shape: number;
+  characters: string;
+  cellSize: number;
+  density: number;
+  glyphOpacity: number;
+  glow: number;
+  depthOfField: number;
+  flicker: number;
+  softness: number;
+  scale: number;
+  flow: number;
+  speed: number;
+  gradientOpacity: number;
+  grain: number;
+  variation: number;
+  mouseInteraction: boolean;
+  scrambleRadius: number;
+  clickEffect: number;
+  intro: boolean;
+  lightMode: boolean;
+  fontFamily: string;
+  dpr?: number;
+};
+
+type Program = {
+  program: WebGLProgram;
+  uniforms: Record<string, WebGLUniformLocation | null>;
+};
+
+type Target = {
+  textures: (WebGLTexture | null)[];
+  framebuffer: WebGLFramebuffer | null;
+  width: number;
+  height: number;
+};
+
+type Atlas = {
+  texture: WebGLTexture | null;
+  count: number;
+  grid: number[];
+};
+
+type Point = {
+  x: number;
+  y: number;
+  age: number;
+};
 
 const MAX_COLORS = 8;
 const MAX_CLICKS = 4;
@@ -16,8 +97,8 @@ const FONT_SCALE = 0.78;
 const DEFAULT_COLORS = ['#1e3fd8', '#f6f8ff', '#a5d8ff', '#38bdf8'];
 const DEFAULT_CHARACTERS = ' =+xX0S8#@';
 const DEFAULT_FONT = '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-const SHAPES = { horizon: 0, pinch: 1, rise: 2, eclipse: 3 };
-const CLICK_EFFECTS = { none: 0, wave: 1, burst: 2 };
+const SHAPES: Record<GradientASCIIShape, number> = { horizon: 0, pinch: 1, rise: 2, eclipse: 3 };
+const CLICK_EFFECTS: Record<GradientASCIIClickEffect, number> = { none: 0, wave: 1, burst: 2 };
 
 const VERTEX = `#version 300 es
 out vec2 vUv;
@@ -309,11 +390,11 @@ void main() {
   outColor = color;
 }`;
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-const toLinear = value => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+const toLinear = (value: number) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
 
-const toLab = ([r, g, b]) => {
+const toLab = ([r, g, b]: number[]): number[] => {
   const lr = toLinear(r);
   const lg = toLinear(g);
   const lb = toLinear(b);
@@ -327,7 +408,7 @@ const toLab = ([r, g, b]) => {
   ];
 };
 
-const compile = (gl, type, source) => {
+const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
@@ -335,7 +416,7 @@ const compile = (gl, type, source) => {
   return shader;
 };
 
-const link = (gl, fragmentSource) => {
+const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | null => {
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
   const program = gl.createProgram();
@@ -348,7 +429,7 @@ const link = (gl, fragmentSource) => {
   return { program, uniforms: {} };
 };
 
-const resolve = (gl, item) => {
+const resolve = (gl: WebGL2RenderingContext, item: Program) => {
   if (!gl.getProgramParameter(item.program, gl.LINK_STATUS)) return false;
   const count = gl.getProgramParameter(item.program, gl.ACTIVE_UNIFORMS);
   for (let i = 0; i < count; i++) {
@@ -360,7 +441,7 @@ const resolve = (gl, item) => {
   return true;
 };
 
-const createTarget = (gl, count) => {
+const createTarget = (gl: WebGL2RenderingContext, count: number): Target => {
   const textures = Array.from({ length: count }, () => {
     const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -373,7 +454,7 @@ const createTarget = (gl, count) => {
   return { textures, framebuffer: gl.createFramebuffer(), width: 0, height: 0 };
 };
 
-const sizeTarget = (gl, target, width, height) => {
+const sizeTarget = (gl: WebGL2RenderingContext, target: Target, width: number, height: number) => {
   if (target.width === width && target.height === height) return;
   target.width = width;
   target.height = height;
@@ -386,7 +467,7 @@ const sizeTarget = (gl, target, width, height) => {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 };
 
-const buildAtlas = (gl, characters, fontFamily) => {
+const buildAtlas = (gl: WebGL2RenderingContext, characters: string, fontFamily: string): Atlas => {
   const list = [...new Set([...characters].filter(char => char !== '\n' && char !== '\r'))];
   if (!list.length) list.push(' ');
   const font = `300 ${Math.round(ATLAS_CELL_H * FONT_SCALE)}px ${fontFamily}`;
@@ -446,12 +527,12 @@ const GradientASCII = ({
   className = '',
   style,
   ...rest
-}) => {
-  const containerRef = useRef(null);
-  const canvasRef = useRef(null);
-  const wakeRef = useRef(null);
+}: GradientASCIIProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wakeRef = useRef<(() => void) | null>(null);
   const palette = (Array.isArray(colors) && colors.length ? colors : DEFAULT_COLORS).slice(0, MAX_COLORS);
-  const settings = {
+  const settings: Settings = {
     colors: palette.length > 1 ? palette : [palette[0], palette[0]],
     shape: SHAPES[shape] ?? 0,
     characters: characters || DEFAULT_CHARACTERS,
@@ -508,8 +589,8 @@ const GradientASCII = ({
     const haloB = createTarget(gl, 1);
 
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    const colorCache = new Map();
-    const parse = value => {
+    const colorCache = new Map<string, number[]>();
+    const parse = (value: string): number[] => {
       const key = String(value);
       const cached = colorCache.get(key);
       if (cached) return cached;
@@ -530,11 +611,11 @@ const GradientASCII = ({
     const view = { width: 1, height: 1, ratio: 1 };
     const ramp = new Float32Array(MAX_COLORS * 3);
     const clickData = new Float32Array(MAX_CLICKS * 4);
-    const clicks = [];
+    const clicks: Point[] = [];
     const trailData = new Float32Array(MAX_TRAIL * 4);
-    const trail = [];
+    const trail: Point[] = [];
     const pointer = { x: 0, y: 0, inside: false };
-    let atlas = null;
+    let atlas: Atlas | null = null;
     let atlasKey = '';
     let paletteKey = '';
     let time = 0;
@@ -586,7 +667,7 @@ const GradientASCII = ({
       s.colors.forEach((color, i) => ramp.set(toLab(parse(color)), i * 3));
     };
 
-    const bindGlyphs = (program, width, height) => {
+    const bindGlyphs = (program: Program, width: number, height: number) => {
       if (!atlas) return;
       const s = settingsRef.current;
       const u = program.uniforms;
@@ -709,7 +790,7 @@ const GradientASCII = ({
       wake();
     };
 
-    const updateInput = dt => {
+    const updateInput = (dt: number) => {
       trail.forEach(point => {
         point.age += dt;
       });
@@ -739,7 +820,7 @@ const GradientASCII = ({
       }
     };
 
-    const frame = now => {
+    const frame = (now: number) => {
       raf = 0;
       if (disposed || !visible || document.hidden) return;
       if (!ready) {
@@ -777,7 +858,7 @@ const GradientASCII = ({
       if (!raf && !disposed && visible && !document.hidden) raf = requestAnimationFrame(frame);
     }
 
-    const locate = event => {
+    const locate = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       const x = (event.clientX - rect.left) / Math.max(1, rect.width);
       const y = 1 - (event.clientY - rect.top) / Math.max(1, rect.height);
@@ -787,7 +868,7 @@ const GradientASCII = ({
       pointer.y = y - 0.5;
     };
 
-    const onPointerMove = event => {
+    const onPointerMove = (event: PointerEvent) => {
       locate(event);
       const s = settingsRef.current;
       if (!pointer.inside || !s.mouseInteraction || reduce) return;
@@ -806,7 +887,7 @@ const GradientASCII = ({
       wake();
     };
 
-    const onPointerDown = event => {
+    const onPointerDown = (event: PointerEvent) => {
       locate(event);
       const s = settingsRef.current;
       if (!pointer.inside || !s.clickEffect || reduce) return;

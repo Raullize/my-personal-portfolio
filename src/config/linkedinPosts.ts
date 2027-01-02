@@ -1,5 +1,19 @@
 // Posts shown in the "Building in public" section. Update when publishing a new one.
-export const linkedinPosts = [
+export interface LocalizedText {
+  pt: string;
+  en: string;
+}
+
+export interface LinkedInPost {
+  url: string;
+  tag: LocalizedText;
+  date: LocalizedText;
+  title: LocalizedText;
+  excerpt: LocalizedText;
+  attribution?: LocalizedText;
+}
+
+export const linkedinPosts: LinkedInPost[] = [
   {
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7520811080596738048/',
     tag: { pt: 'CareFlow', en: 'CareFlow' },

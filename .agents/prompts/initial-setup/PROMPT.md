@@ -33,9 +33,9 @@ called Personal Portfolio (my-personal-portfolio).
        career notes and raw study notes live in the separate career-notes repo.
      - UI copy is bilingual (pt-BR and en-US); language preference is persisted
        in localStorage under `language` and defaults to pt-BR.
-     - General configuration lives in `src/config/portfolio.js` (`openToWork`,
+     - General configuration lives in `src/config/portfolio.ts` (`openToWork`,
        `githubUsername`, `linkedinUrl`, `contributionMonths`); LinkedIn posts are
-       curated in `src/config/linkedinPosts.js`.
+       curated in `src/config/linkedinPosts.ts`.
      - The GitHub contributions API route fetches public data server-side with
        a cached fallback; the site has no database or user accounts.
      - CV downloads are static PDFs in `public/`; keep them aligned with the
@@ -48,14 +48,12 @@ called Personal Portfolio (my-personal-portfolio).
      - DeepFocus stays in the application project gallery; it was removed from
        the CVs intentionally.
    - Expected initial stack: Node.js 20+, pnpm 10, Next.js 15 (App Router, 15.3.8),
-     React 19, Tailwind CSS 3, Framer Motion 12, Lucide React, custom i18n
-     implementation, JavaScript/JSX with `jsconfig.json` path aliases. Next lint
-     is the only static check; no test runner, TypeScript or CI workflow is
-     configured yet.
+     TypeScript 6, React 19, Tailwind CSS 3, Framer Motion 12, Lucide React and
+     custom i18n implementation. `pnpm lint`, `pnpm typecheck` and `pnpm build`
+     are the static checks; no test runner or CI workflow is configured yet.
    - Open decisions:
-     - Whether to migrate incrementally to TypeScript (Next.js supports it well;
-       large WebGL/canvas components are the main effort), and how strict the
-       compiler should be.
+     - How to tighten TypeScript strict mode in stages, especially in the large
+       WebGL/canvas components.
      - Whether to adopt a test runner (for example Vitest + Testing Library) for
        i18n, config, API route and component behavior.
      - Whether to add CI/CD and preview deployment checks (lint, verify, build)

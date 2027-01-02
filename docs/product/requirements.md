@@ -31,10 +31,10 @@
 
 ## Constraints and known gaps
 
-- The codebase is JavaScript/JSX with `jsconfig.json` path aliases; TypeScript
-  is not configured yet.
-- No automated test runner is configured; validation relies on lint, build and
-  manual browser checks.
+- The codebase uses TypeScript/TSX with `tsconfig.json`; strict mode is not
+  enabled yet and is queued as a follow-up.
+- No automated test runner is configured; validation relies on lint, typecheck,
+  build and manual browser checks.
 - No CI/CD workflow is configured in the repository.
 - CV PDFs have no automated generation pipeline in the repository after the old
   HTML sources were removed.
