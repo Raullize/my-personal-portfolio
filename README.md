@@ -64,6 +64,21 @@ npx pnpm@10 start
 npx pnpm@10 lint
 ```
 
+### Full local verification
+
+```bash
+npx pnpm@10 verify
+```
+
+Runs `pnpm lint` and `pnpm build` through `scripts/verify.mjs`.
+
+## Workflow documentation
+
+- [`docs/README.md`](docs/README.md) - product, technical and workflow documentation index.
+- [`docs/backlog.md`](docs/backlog.md) - ordered list of upcoming features.
+- [`docs/features/README.md`](docs/features/README.md) - feature artifacts (`spec.md`, `plan.md`, `delivery.md`).
+- [`AGENTS.md`](AGENTS.md) - entry point for the AI-assisted feature workflow.
+
 ## CVs
 
 The CVs are available as PDF files in `public/`:
@@ -77,15 +92,22 @@ They are served directly by the site's CV download buttons.
 
 ```text
 src/
-  app/            # App Router layout and page
+  app/            # App Router layout, page, global styles and API route
   components/     # Page sections and UI components
   hooks/          # Language context
   i18n/           # pt-BR and en-US translations
+  config/         # Portfolio settings and curated LinkedIn posts
+  lib/            # Shared helpers
 public/
   favicon.svg / favicon.ico / apple-touch-icon.png  # Browser and device icons
   icons/          # Language flags and institution logos
   projects/       # Project covers and gallery screenshots
   cv-*.pdf        # Downloadable CVs
+docs/             # Product, technical and feature workflow documentation
+scripts/          # Reproducible local verification commands
+.agents/          # Rules, prompts and skills for AI-assisted delivery
+jsconfig.json     # JavaScript path aliases and editor resolution
+AGENTS.md         # Entry point for AI assistants
 ```
 
 `public/projects` has one cover per project plus extra screenshots used by the multi-image galleries (Armazém Girassol, MIRC and CareFlow).
